@@ -1,6 +1,21 @@
+Copyright (c) 2026 Fundació Jesuïtes Educació. Tots els drets reservats.
+
+Els recursos d'aquest repositori (continguts i codi) no es poden copiar, modificar,
+distribuir ni fer servir fora de la Fundació Jesuïtes Educació sense permís.
+
+Fins al 24-12-2026 es van publicar amb CC BY-SA 4.0 (continguts) i MIT (codi): les
+còpies fetes llavors conserven aquella llicència; les versions actuals ja no.
+
+El codi de tercers que s'hi inclou conserva la seva llicència (vegeu a sota).
+
+---
+
+bicicleta/index.html i bicicleta/fosc.html inclouen el kit de dibuix d'anatomy
+(https://github.com/wheresryan22/anatomy), amb aquesta llicència:
+
 MIT License
 
-Copyright (c) 2026 Fundació Jesuïtes Educació
+Copyright (c) 2026 Ryan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,13 +37,11 @@ SOFTWARE.
 
 ---
 
-bicicleta/index.html i bicicleta/fosc.html inclouen el kit de dibuix d'anatomy
-(https://github.com/wheresryan22/anatomy), amb aquesta llicència:
+redaccio/index.html inclou Three.js (https://threejs.org), amb aquesta llicència:
 
 MIT License
 
-Copyright (c) 2026 Ryan
-
+Copyright (c) 2010-2023 Three.js Authors
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

@@ -30,9 +30,9 @@ Aquests fitxers són còpies generades. Les fonts són al repositori intern de R
 
 ## Llicència
 
-- **Continguts** (textos, dibuixos, dades): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ca), Fundació Jesuïtes Educació.
-- **Codi:** MIT, a [LICENSE](LICENSE).
-- **La redacció d'un diari** (`redaccio/`): **tots els drets reservats**, Fundació Jesuïtes Educació. No s'hi apliquen les llicències de sobre: no es pot copiar, modificar ni fer servir fora de FJE sense permís. Conté Three.js (MIT, © 2010-2023 Three.js Authors), amb l'avís dins del fitxer.
-- La bicicleta conté el kit de dibuix de [anatomy](https://github.com/wheresryan22/anatomy) (MIT, © 2026 Ryan). L'avís de llicència d'aquest kit també és a [LICENSE](LICENSE).
+**© Fundació Jesuïtes Educació. Tots els drets reservats** (continguts i codi dels recursos, des del 24-12-2026): no es poden copiar, modificar ni fer servir fora de FJE sense permís. Vegeu [LICENSE](LICENSE).
+
+- Fins al 24-12-2026, els recursos d'abans de la redacció d'un diari es van publicar amb CC BY-SA 4.0 (continguts) i MIT (codi). Les còpies fetes llavors conserven aquella llicència; les versions d'aquest repositori ja no.
+- El codi de tercers conserva la seva llicència: la bicicleta conté el kit de dibuix de [anatomy](https://github.com/wheresryan22/anatomy) (MIT, © 2026 Ryan) i la redacció d'un diari conté Three.js (MIT, © 2010-2023 Three.js Authors). Els avisos són a [LICENSE](LICENSE) i dins dels fitxers.
 
 Fets amb assistència de la IA (Claude). Els textos i les xifres es comproven contra el model i les fonts de cada recurs.
