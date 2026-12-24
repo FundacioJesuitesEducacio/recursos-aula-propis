@@ -256,6 +256,8 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .w.ara{border-color:var(--groc);background:#f2c14e1f}.w.ara b{color:var(--groc)}.w.ara span{color:var(--clar)}
 .escolta{font:600 14px system-ui;background:transparent;border:1.5px solid #8a8378;color:var(--tinta2);border-radius:999px;padding:4px 12px;min-height:32px;text-transform:none;letter-spacing:0}
 .teletip .escolta,.estudi .escolta{color:var(--pant-t);border-color:#5d635b;min-height:44px;padding:8px 14px}
+.galerada .llegida{font-weight:400}
+.pred #falta-llegir{flex-basis:100%;margin:0 0 6px}
 .sencera{font:600 14px system-ui;color:#5f5a51;background:none;border:0;padding:6px 0;min-height:32px;text-decoration:underline}
 .llisca{display:none}
 .pred.perque .b{font-weight:500}
@@ -1975,6 +1977,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   function escolta(clau) {
     if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
     const g = M.GALERADES.find((x) => x.id === clau);
+    if (g && !S.llegides[g.id]) { S.llegides[g.id] = true; if (S.f1 === "tria") { pinta(); enfoca(`[data-escolta="${g.id}"]`); } }
     const text = g ? [g.titular, g.subtitol, g.entradeta, ...g.cos].map(M.net).join(". ") : clau === "teletip" ? M.TELETIP.linies.join(" ") : S.guio;
     const u = new SpeechSynthesisUtterance(text), v = VEU(); if (v) { u.voice = v; u.lang = v.lang; }
     speechSynthesis.speak(u);
@@ -1986,7 +1989,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     // la introducció en 3D: com va la càrrega (0 a 1), si s'espera que comenci, si ja s'ha vist i si Carme ja ha saludat
     introP: 0.1, introEspera: false, introVista: false, salutada: false,
     // capítol 1
-    f1: "tria", max1: 0, pred: null, perque: null, sencera: {}, m: 0, p2: "v", wi: 0, w2: {}, eina: "v", marca: {}, err: {}, ret: null, wObert: null, msg: "",
+    f1: "tria", max1: 0, pred: null, perque: null, sencera: {}, llegides: {}, m: 0, p2: "v", wi: 0, w2: {}, eina: "v", marca: {}, err: {}, ret: null, wObert: null, msg: "",
     ordre: {}, ver: {}, verMsg: {}, eines3: new Set(), toques: {}, ajuda: {},
     // capítol 2
     p2i: 0, nota: { titular: "", subtitol: "", entradeta: "", cos: ["context", "declaracio", "monitors"] }, retorn: null, enviat: false, tlObert: null, revisa: [], conf: [],
@@ -2068,9 +2071,10 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   }
   function plegada(g, i) {
     const tota = S.sencera[g.id];
-    return `<article class="galerada" data-revisa-exclou aria-label="Galerada ${i + 1}"><div class="g-cap"><span>Galerada ${i + 1} · ${esc(g.signa)}</span>${escoltaB(g.id)}</div>
+    const llegida = S.llegides[g.id];
+    return `<article class="galerada" data-revisa-exclou aria-label="Galerada ${i + 1}${llegida ? ", llegida" : ""}"><div class="g-cap"><span>Galerada ${i + 1} · ${esc(g.signa)}${llegida ? ` <span class="llegida">· llegida</span>` : ""}</span>${escoltaB(g.id)}</div>
       <h2>${esc(M.net(g.titular))}</h2><p class="sub">${esc(M.net(g.subtitol))}</p><p class="ent">${esc(M.net(g.entradeta))}</p>${tota ? g.cos.map((c) => `<p>${esc(M.net(c))}</p>`).join("") : ""}
-      <button type="button" class="sencera" data-sencera="${g.id}" aria-expanded="${!!tota}">${tota ? "Plega-la" : "Llegeix-la sencera"}</button></article>`;
+      <button type="button" class="sencera" data-sencera="${g.id}" aria-expanded="${!!tota}">${tota ? "Plega-la" : llegida ? "Torna-la a llegir" : "Llegeix-la sencera"}</button></article>`;
   }
   // ---------- l'entrada, per capes ----------
   const NIT = [
@@ -2117,9 +2121,11 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
       <div class="row"><button type="button" class="b pri" id="entra-2">Anem a la taula</button>${introLlesta() ? `<button type="button" class="b" id="entra-intro">${S.introVista ? "Torna a veure la introducció" : "Mira la introducció"}</button>` : ""}</div></section>`;
   }
   function tria() {
+    // per triar, les tres galerades s'han d'haver obert senceres (o escoltat): el titular i l'entradeta sols no diuen prou
+    const llegides = M.GALERADES.filter((g) => S.llegides[g.id]).length, totes = llegides === M.GALERADES.length;
     return `<p class="intro">Tres periodistes han escrit el mateix fet: tens les tres ${glos("galerada", "galerades")} a la taula.</p>
       <div class="tres">${M.GALERADES.map(plegada).join("")}</div><p class="llisca">Llisca per veure les altres galerades.</p>
-      <fieldset class="pred"><legend>Quina va a la portada de demà?</legend>${M.GALERADES.map((g, i) => `<button type="button" class="b${S.pred === i + 1 ? " triat" : ""}" data-pred="${i + 1}" aria-pressed="${S.pred === i + 1}"${S.max1 > 0 ? " disabled" : ""}>Galerada ${i + 1}</button>`).join("")}</fieldset>
+      <fieldset class="pred"${totes ? "" : ' aria-describedby="falta-llegir"'}><legend>Quina va a la portada de demà?</legend>${totes ? "" : `<p class="petit" id="falta-llegir">Abans de triar, llegeix les tres senceres: n'has llegit ${llegides === 0 ? "cap" : llegides === 1 ? "una" : "dues"} de tres.</p>`}${M.GALERADES.map((g, i) => `<button type="button" class="b${S.pred === i + 1 ? " triat" : ""}" data-pred="${i + 1}" aria-pressed="${S.pred === i + 1}"${S.max1 > 0 || !totes ? " disabled" : ""}>Galerada ${i + 1}</button>`).join("")}</fieldset>
       ${S.pred ? `<fieldset class="pred perque" id="perque" tabindex="-1"><legend>Per què?</legend>${PERQUE.map((p, i) => `<button type="button" class="b mini${S.perque === i ? " triat" : ""}" data-perque="${i}" aria-pressed="${S.perque === i}"${S.max1 > 0 ? " disabled" : ""}>${p}</button>`).join("")}</fieldset>` : ""}
       ${S.max1 > 0 ? `<p class="petit">La predicció ja és feta: no es pot canviar.</p>` : ""}${S.pred && S.perque !== null ? `<div class="row fi"><button type="button" class="b pri" data-nav="f1:model">Mira com revisa</button></div>` : ""}`;
   }
@@ -2650,7 +2656,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     if (d.cap) { if (d.meva) S.enviat = true; S.cap = +d.cap; S.ret = null; S.wObert = null; S.msg = ""; pinta(); $("#cap").focus(); window.scrollTo(0, 0); return; }
     if (d.nav) { navega(d.nav); return; }
     // capítol 1
-    if (d.sencera) { S.sencera[d.sencera] = !S.sencera[d.sencera]; pinta(); enfoca(`[data-sencera="${d.sencera}"]`); return; }
+    if (d.sencera) { S.sencera[d.sencera] = !S.sencera[d.sencera]; if (S.sencera[d.sencera]) S.llegides[d.sencera] = true; pinta(); enfoca(`[data-sencera="${d.sencera}"]`); return; }
     if (d.pred) { S.pred = +d.pred; pinta(); enfoca(S.perque === null ? "#perque" : `[data-pred="${d.pred}"]`); return; }
     if (d.perque) { S.perque = +d.perque; pinta(); enfoca("[data-nav='f1:model']"); return; }
     if (d.m) { S.m = Math.max(0, Math.min(MODEL.length - 1, S.m + +d.m)); pinta(); enfoca(".guia h3");
