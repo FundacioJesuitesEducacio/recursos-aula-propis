@@ -86,6 +86,8 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .w b{display:block;font-size:14px}
 .w span{font-size:13px;color:var(--fluix);line-height:1.3;display:block}
 .w.ple{border-style:solid;border-color:#3a3f45;background:#33373c}
+.guia .contrast-h{margin:14px 0 6px;font-size:14px;color:var(--fluix)}.guia .w6.contrast{grid-template-columns:1fr;max-width:180px}
+.guia p.contrast{font:17px/1.5 Georgia,serif;margin:0 0 6px;background:var(--paper);color:var(--tinta);border-radius:3px;padding:10px 14px}
 .xifres{font-size:15px;margin:10px 0}
 .ver{font-size:15px;margin:10px 0}
 .tanca{background:var(--barra);border-radius:10px;padding:14px 16px;margin-top:14px}
@@ -310,6 +312,8 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .resum .petit{color:#5f5a51}
 .valora{border-top:1px solid #d8cfbd;margin-top:6px;padding-top:12px;font-family:system-ui,sans-serif}.valora h3{font:700 18px Georgia,serif;margin:0 0 6px}.valora .pregunta{margin:0 0 8px}.valora .row{display:flex;gap:8px;flex-wrap:wrap}.valora label{display:block;margin:12px 0 6px}.valora textarea{width:100%;box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;border:1px solid #8a8272;border-radius:6px;padding:8px 10px;background:#fffdf8;color:var(--tinta)}
 @media (max-width:1000px){.guia{position:sticky;bottom:0;z-index:3;box-shadow:0 -6px 18px rgba(0,0,0,.45);max-height:50vh;overflow:auto}.enc-dreta{margin-left:0}}
+/* al mòbil el panel es desplaça per dins: els botons del final hi queden sempre a la vista */
+@media (max-width:1000px){.guia>.row:last-child{position:sticky;bottom:-16px;background:var(--barra);margin-bottom:-16px;padding:10px 0 16px}}
 @media (max-width:720px){
   .encarrec{gap:8px 12px;padding:8px 12px}.enc-rol{display:none}.enc-passos li:not(.ara){display:none}.enc-passos li.ara{background:none;padding:0;color:#fff}.enc-passos li.ara::before{display:none}.enc-de{display:inline}
   .tres{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.tres .galerada{flex:0 0 86%;scroll-snap-align:start}.llisca{display:block;font-size:14px;color:var(--fluix);margin:4px 0 0}
@@ -2131,17 +2135,21 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   }
   // la galerada 1, revisada per la redactora en cap: cinc passos en primera persona
   const MODEL = [
-    ["Les 6W", "Començo per l'entradeta", ["La primera frase ha de respondre les 6W. Aquí hi són totes: les marco en verd.", "Qui només llegeix l'entradeta ja sap el fet."]],
+    ["Les 6W", "Començo per l'entradeta", ["La primera frase ha de respondre les 6W. Aquí hi són totes: les marco en verd.", "Qui només llegeix l'entradeta ja sap el fet."],
+      // contrast inventat (no surt de cap galerada): com es veu una W que falta, sense donar resolta la galerada 2
+      `<p class="contrast-h">Si hi faltés quan es tanca, a «On diu quan passa?» respondria «No hi és», i la galerada tornaria a redacció.</p><div class="w6 contrast" aria-label="Exemple: el quan, que no hi és"><div class="w ple"><b>Quan</b><span>no hi és</span></div></div>`],
     ["La cita", "Després, les cites", ["Si algú parla, la notícia diu qui és i quan ho va dir. Aquí: l'alcaldessa, ahir."]],
-    ["Opinions", "Busco opinions", ["Paraules com «per sort» o «increïble» diuen el que en pensa qui escriu. Aquí no n'hi ha cap: tot es pot comprovar."]],
+    ["Opinions", "Busco opinions", ["Paraules com «per sort» o «increïble» diuen el que en pensa qui escriu. Aquí no n'hi ha cap: tot es pot comprovar."],
+      // contrast inventat: una frase de la galerada 1 amb una opinió afegida, marcada com la marcarà l'alumnat
+      `<p class="contrast-h">Si la Marta hagués escrit això, la marcaria així:</p><p class="contrast">«Els catorze equips entrenaran, <span class="tros marcat">per desgràcia</span><span class="nota">opinió</span>, al poliesportiu de la Serra.»</p>`],
     ["L'ordre", "I miro l'ordre", ["De més a menys important. Si tallo pel final, no perdo res essencial.", "Per això va a impressió."]],
     ["Ara tu", "El que espero de tu", ["La galerada 2 la revises tu, amb mi al costat: primer les opinions, després les 6W i, al final, el veredicte.", "Si t'encalles, et dono una pista. L'última, la galerada 3, la revisaràs sense mi."]],
   ];
   function model() {
-    const g = M.GALERADES[0], [, h, ps] = MODEL[S.m];
+    const g = M.GALERADES[0], [, h, ps, contrast = ""] = MODEL[S.m];
     const marques = (x) => (x.k.startsWith("w-") ? { verd: true, ara: S.m === 0, nota: NOMW[x.k.slice(2)].toLowerCase() } : x.k === "c" && S.m >= 1 ? { verd: true, ara: S.m === 1, nota: "cita atribuïda" } : null);
     return `<div class="dues"><div>${galeradaGran(g, { marques, num: S.m === 3 ? "ara" : false })}</div>
-      <aside class="guia" aria-live="polite"><div class="de">${CAP} · redactora en cap · ${S.m + 1} de ${MODEL.length}</div><h3>${h}</h3>${ps.map((p) => `<p>${p}</p>`).join("")}
+      <aside class="guia" aria-live="polite"><div class="de">${CAP} · redactora en cap · ${S.m + 1} de ${MODEL.length}</div><h3>${h}</h3>${ps.map((p) => `<p>${p}</p>`).join("")}${contrast}
         ${S.m === 0 ? `<p class="petit">Les ${glos("6w", "6W")} es busquen a l'${glos("entradeta", "entradeta")}.</p>` : ""}
         <ul class="passades">${MODEL.map(([nom], i) => `<li class="${i < S.m ? "fet" : i === S.m ? "ara" : ""}">${nom}</li>`).join("")}</ul>
         <div class="row"><button type="button" class="b" data-m="-1"${S.m === 0 ? " disabled" : ""}>Anterior</button>${S.m < MODEL.length - 1 ? `<button type="button" class="b pri" data-m="1">Següent</button>` : `<button type="button" class="b pri" data-nav="f1:g2">Revisa la 2</button>`}</div></aside></div>`;
