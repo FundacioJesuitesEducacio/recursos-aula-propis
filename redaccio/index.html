@@ -46,7 +46,7 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 /* galerades */
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .galerada{background:var(--paper);color:var(--tinta);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.45);padding:18px 20px}
-.g-cap{display:flex;justify-content:space-between;gap:10px;font:12px system-ui,sans-serif;color:#5f5a51;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.g-cap{display:flex;justify-content:space-between;gap:10px;font:13px system-ui,sans-serif;color:#5f5a51;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .galerada h2{font:700 23px/1.15 Georgia,serif;margin:0 0 6px}
 .galerada .sub{font:italic 16px/1.35 Georgia,serif;color:var(--tinta2);margin:0 0 10px}
 .galerada p{font:15px/1.5 Georgia,serif;margin:0 0 8px}
@@ -89,7 +89,7 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .guia .contrast-h{margin:14px 0 6px;font-size:14px;color:var(--fluix)}.guia .w6.contrast{grid-template-columns:1fr;max-width:180px}
 .guia p.contrast{font:17px/1.5 Georgia,serif;margin:0 0 6px;background:var(--paper);color:var(--tinta);border-radius:3px;padding:10px 14px}
 .xifres{font-size:15px;margin:10px 0}
-.ver{font-size:15px;margin:10px 0}
+.ver{font-size:15px;margin:10px 0 4px}.ver-mes{font-size:15px;margin:0 0 10px}
 .tanca{background:var(--barra);border-radius:10px;padding:14px 16px;margin-top:14px}
 .tanca p{margin:0 0 10px}
 /* redacció */
@@ -145,7 +145,7 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .paper-g h2{font:700 36px/1.1 Georgia,serif;margin:0 0 8px}
 .paper-g .sub{font:italic 19px/1.35 Georgia,serif;color:var(--tinta2);margin:0 0 12px}
 .foto{height:110px;background:linear-gradient(160deg,#cfc8b8,#b7ae9b);display:flex;align-items:flex-end;padding:8px}
-.foto span{font:12px system-ui;color:var(--tinta2);background:#f6f1e6cc;padding:2px 6px}
+.foto span{font:13px system-ui;color:var(--tinta2);background:#f6f1e6cc;padding:2px 6px}
 .paper-g .ent{font:700 16px/1.45 Georgia,serif;margin:10px 0 6px}
 .cols{columns:2;column-gap:22px;font-size:15px;line-height:1.45}
 .cols p{margin:0 0 6px}
@@ -367,6 +367,26 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .comenta .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}.peu .com-on,.peu .com-nota{font-size:14px;margin:6px 0 0;color:#c9c6bf}
 .peu details details{background:none;padding:4px 0;margin-top:4px}
 .peu .doc-fitxa{padding-left:18px}
+/* la lectura de qui escriu: el seu text, per tocar-ne les paraules (com a les galerades) */
+.retorn-cap.lectura>p,.retorn-cap.lectura>ul{font:16px/1.45 system-ui,sans-serif;margin:6px 0}
+.retorn-cap .l2-text .et{margin:12px 0 2px}
+.retorn-cap .l2{font:18px/1.6 Georgia,serif;margin:0}
+.retorn-cap .row .petit{color:#5f5a51}
+.retorn-cap.lectura .row{margin-top:12px}
+/* què veuen les llistes i què no: també per a l'alumnat */
+details.llistes{margin-top:12px;font:15px/1.45 system-ui,sans-serif}
+details.llistes summary{cursor:pointer;padding:6px 0;font-weight:600}
+details.llistes ul{margin:4px 0 0;padding-left:20px}
+/* la regla del final de la xarxa, en tres línies */
+ul.regla{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:4px;font-size:16px}
+/* al mòbil, la guia es pot plegar: en queden la capçalera i el títol, i la galerada es veu sencera */
+.guia-plega{display:none}
+@media (max-width:1000px){
+  .guia .de{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .guia .guia-plega{display:inline-flex;align-items:center;text-transform:none;letter-spacing:0;flex-shrink:0}
+  .guia.plegada{max-height:none}.guia.plegada>:not(.de):not(h3){display:none}.guia.plegada h3{margin-bottom:0}}
+/* amb el dit, els controls petits fan com a mínim 44 px */
+@media (pointer:coarse){.b.mini,.escolta,.sencera{min-height:44px}}
 
 /* Introducció en 3D: la capa, els botons, els rètols i els subtítols. La fan servir intro-3d.html i el recurs. */
 #intro{position:fixed;inset:0;z-index:50;color:#f6f1e6;background:#0b0c10;transition:opacity .45s linear}#intro.fora{opacity:0;pointer-events:none}
@@ -392,7 +412,7 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 <header class="barra"><span class="diari">Diari de Montfred</span><nav class="caps" id="caps" aria-label="Capítols"></nav><span class="espai"></span><span class="rellotge"><b id="rellotge"></b><span id="rellotge-t"></span></span></header>
 <div id="franja"></div>
 <main id="cap" tabindex="-1"></main>
-<footer class="peu"><details><summary>Per al docent</summary><ul class="doc-fitxa"><li><b>Etapa i curs:</b> TQE, 4t d'ESO</li><li><b>Matèria:</b> Llengua (gèneres periodístics) i Ciències socials, dins de la fitxa «Què amagava el Mundial de futbol de Qatar?»</li><li><b>Quan:</b> abans del bloc 2 de la fitxa (la notícia per a la revista)</li><li><b>Durada:</b> quatre capítols d'uns quinze minuts (estimació): una sessió, o dues amb la posada en comú</li><li><b>Estat del recurs:</b> en proves: encara no l'ha revisat cap docent de la matèria ni s'ha provat amb alumnat</li><li><b>Introducció:</b> catorze segons en 3D, amb so, després d'escriure el nom: Carme saluda i diu qui és. Es pot saltar i tornar a veure. Si l'ordinador no la pot mostrar o té activat «reduir el moviment», no surt i la salutació queda escrita. No s'ha provat als ordinadors de l'escola</li><li><b>Comentaris:</b> a l'artefacte de claude.ai, al peu de cada pantalla, «Comenta el material»: es desen amb el nom de qui comenta i la pantalla. La còpia pública de recursos-aula no té aquest quadre. Al resum final, l'alumnat pot dir si el material l'ha ajudat i què hi canviaria: és voluntari, no compta per a la nota i va dins del resum que lliura</li></ul><details class="doc-sec" open><summary>Objectius</summary><ol><li>Reconèixer en una notícia el titular, el subtítol, l'entradeta i el cos, i trobar les 6W a l'entradeta.</li><li>Distingir els fets que es poden comprovar de les opinions, i la veu d'una font (una cita) de la veu de qui escriu.</li><li>Escriure un titular i una entradeta a partir d'un teletip, ordenar el cos de més a menys important i adaptar la notícia a cada mitjà, sense opinions de qui escriu.</li></ol></details><details class="doc-sec"><summary>La idea que el recurs fa trontollar</summary><ul><li><b>«Una notícia pot explicar el fet amb la visió de qui escriu; una opinió dita amb seguretat ja és un fet».</b> Es veu quan trien per a la portada la galerada que «diu clarament el que en pensa qui escriu», o quan diuen que la publicació del veí és una notícia.</li><li><b>«N'hi ha prou d'explicar-ho tot en ordre».</b> Es veu quan trien la galerada que comença per una anècdota, o quan deixen les dades bàsiques per al final de la seva entradeta.</li><li>Font: suposició, recolzada en el bloc 1 de la fitxa de Qatar, que demana comparar tres mitjans perquè la diferència entre informar i opinar no és evident.</li></ul></details><details class="doc-sec"><summary>Com és el taller</summary><ul><li>Quatre capítols, que es poden fer sols. En ordre, van del cas a la regla i de llegir a escriure. Una franja diu sempre el rol, els passos i quan s'ha acabat.</li><li><b>18:40 · La taula del cap.</b> L'alumnat fa pràctiques amb Carme Bosch, la redactora en cap (un personatge). Primer prediu quina galerada va a la portada i per què. Ella revisa la galerada 1 en veu alta i diu què espera; la 2 es revisa amb ella al costat, per passades i amb pistes; la 3, sense ajuda.</li><li><b>19:30 · La redacció.</b> Escriuen l'entradeta a partir del teletip, després el titular pels quatre trets, el subtítol i l'ordre del cos. Carme Bosch els la torna amb marques, sense nota.</li><li><b>20:40 · La publicació.</b> La mateixa notícia en paper i al web, amb una pregunta sobre què hi afegeix cada pàgina, i a la ràdio, on s'ha de reescriure perquè s'entengui només d'oir-la i es cronometra la lectura.</li><li><b>21:30 · La xarxa.</b> A les tres primeres publicacions, qui ho diu, quan passa i d'on surt la dada; a totes, notícia, opinió o rumor, i si la compartirien. Al final, un resum per copiar o imprimir.</li><li>No es desa res: si cal conservar la feina, el resum final es copia o s'imprimeix.</li></ul></details><details class="doc-sec"><summary>Abans</summary><ul><li><b>Material real a la vista:</b> un diari en paper del dia i la portada d'un diari digital, i la fitxa de Qatar (bloc 1, annex 1 i la graella de la notícia).</li><li><b>Pregunta a tot el grup:</b> «Què fa que un text sigui una notícia, i com l'escric perquè informi sense dir-hi la meva opinió?»</li><li>Cada persona apunta al full de registre la seva predicció i el perquè quan ha llegit les tres galerades, abans de triar-la al taller.</li></ul></details><details class="doc-sec"><summary>Durant</summary><ul><li><b>Cinc minuts de joc lliure,</b> en parelles i sense consigna: llegir les tres galerades, obrir «Paraules de l'ofici» i passejar pels capítols.</li><li><b>Preguntes obertes:</b><ol><li>Si dos diaris expliquen el mateix fet, com sabeu quin informa i quin opina?</li><li>Per què les 6W van a l'entradeta i no al final? Què sap qui només llegeix el titular i l'entradeta?</li><li>Una opinió dita amb seguretat és un fet? Com ho podeu comprovar?</li><li>Què canvia quan la notícia s'ha de dir a la ràdio, i què no pot canviar mai?</li></ol></li></ul><p><b>Què mirar mentre hi treballen</b></p><p>Senyals que ho estan entenent:</p><ul><li>Abans de donar el veredicte, busquen les 6W a l'entradeta i no a tot el text.</li><li>Diuen «això no es pot comprovar» davant d'una opinió, i no «això no m'agrada».</li><li>Reescriuen l'entradeta quan Carme Bosch els la torna, en lloc d'esborrar-la i copiar el teletip.</li></ul><p>Senyals de joc que no porta enlloc:</p><ul><li>Toquen trossos de la galerada a l'atzar fins que surt la resposta «amb ajuda».</li><li>Enganxen el teletip sencer a l'entradeta.</li><li>Classifiquen les publicacions de la xarxa sense llegir-les.</li></ul></details><details class="doc-sec"><summary>Després</summary><ul><li><b>Posada en comú</b> a partir del full de registre: quina galerada havien triat i per què, i què han hagut de canviar de la seva notícia.</li><li><b>Bloc 2 de Qatar:</b> cada grup escriu la notícia per a la revista amb les fonts reals de la fitxa.</li><li><b>Coavaluació:</b> cada grup fa de redacció en cap de la notícia d'un altre, amb la graella de la fitxa i les tres eines de la galerada 3: opinions, 6W i ordre.</li><li><b>Per comentar:</b> la graella de Qatar demana un titular «original i que atrau l'atenció»; el taller demana que sigui literal. On és la frontera entre atraure i opinar?</li><li><b>Per comentar:</b> la publicació 4 és un comunicat de l'Ajuntament. El taller la compta com a notícia perquè diu qui, què, quan i on, però qui informa és la font mateixa. Què faria un diari abans de publicar-la?</li></ul></details><details class="doc-sec"><summary>Evidència per a l'avaluació formativa</summary><ul><li><b>Autoavaluació:</b> al full de registre, cada persona compara la seva predicció amb el que ha descobert, i diu què ha hagut de canviar de la seva notícia.</li><li><b>Coavaluació:</b> la notícia de Qatar d'un altre grup, amb la graella de la fitxa.</li><li><b>Heteroavaluació:</b> el docent llegeix el cas nou del full de registre i el resum del taller, i en fa el retorn.</li><li>Criteris del currículum: per contrastar amb el decret de 4t d'ESO.</li><li>El taller no corregeix ni qualifica: dona un retorn per revisar la notícia. La qualificació, si n'hi ha, la posa el docent.</li></ul></details><details class="doc-sec"><summary>Resposta del cas nou del full de registre</summary><ul><li><b>Titular</b> (una resposta possible): «La biblioteca de Montfred obrirà fins a les 23 h durant els exàmens». Té verb, és literal i no opina.</li><li><b>Entradeta</b> (una resposta possible): «L'Ajuntament de Montfred obrirà la sala d'estudi de la biblioteca municipal fins a les 23 h del 2 al 20 de juny, amb una persona de vigilància a la nit, perquè l'alumnat demanava un lloc per estudiar durant els exàmens.» És una sola frase i respon les 6W.</li><li>Les dades de context (les places i l'horari d'ara) i la declaració de la bibliotecària van al cos, no a l'entradeta.</li><li><b>La frase que opina:</b> les opinions són «per fi», «una gran idea» i el signe d'exclamació. Reescrita: «La biblioteca obrirà fins a les 23 h durant els exàmens de juny.»</li><li><b>La publicació:</b> és un rumor, com la tercera publicació de la xarxa: «diuen» no diu de qui són les paraules. Abans de compartir-la, es busca d'on surt (l'Ajuntament, la biblioteca).</li></ul></details><details class="doc-sec"><summary>Què compta el taller i què no</summary><p>El taller compta el que es pot comptar, i el que no, ho ha de mirar una persona.</p><ul><li>Les regles del gènere surten de l'annex 1 de la fitxa de Qatar («Què és i com fer una notícia?»): les 6W a l'entradeta, la piràmide invertida (de més a menys), els components i l'estil.</li><li>El titular es mira per quatre trets que la guia del gènere notícia del corpus de FJE manté a tots els nivells: informa, és literal, té verb i no opina. La llargada només es diu: la guia la fa créixer amb el nivell (fins a 10 paraules a A1, 15 a B1, 18 a B2) i l'annex de Qatar en diu «el normal, entre 6 i 10».</li><li>Els verbs i les expressions en sentit figurat surten de llistes tancades fetes per a l'activitat, no exhaustives: un verb que no hi sigui pot fer dir que no n'hi ha, i llavors cal llegir el titular.</li><li>El comptador de les 6W busca les dades del teletip a l'entradeta, per les paraules que les diuen. Una entradeta que digui el mateix amb altres paraules pot sortir incompleta. Llavors el taller ensenya les paraules del teletip i l'alumnat pot confirmar que la dada ja hi és («habilitarà» per «obrirà»); el resum diu quantes n'ha confirmat. El taller no pot comprovar aquesta confirmació: convé que el docent la llegeixi.</li><li>Les opinions surten d'una llista tancada feta per a l'activitat, que no és exhaustiva: n'hi pot haver que no detecti, i el signe d'exclamació compta com a opinió. Una opinió entre cometes, amb un verb de dir i un nom al costat, és de qui parla i no es marca. Com que se n'hi pot escapar alguna, abans d'enviar l'alumnat les torna a buscar.</li><li>Les dades es comparen amb el teletip pels números (en xifres o en lletres), pels mesos i pels dies de la setmana. Un motiu que no surt al teletip es marca, i l'alumnat l'hi ha de comparar: la llista no distingeix «en reparació», que diu el mateix, de «per una inundació», que és un altre motiu. Si l'alumnat ho confirma sense mirar-ho, passa; una altra persona també pot passar.</li><li>De l'escriptura, la llista només veu algunes faltes (accents, majúscules dels noms propis i lletres canviades respecte del teletip), una part repetida, paraules col·loquials i la concordança de l'article. No veu la coherència ni la cohesió: per això, abans d'enviar, l'alumnat rellegeix la notícia i marca cinc comprovacions, i convé la coavaluació o la revisió del docent.</li><li>La durada de la ràdio és una aproximació (uns 2,5 mots per segon). El cronòmetre mesura la lectura de debò.</li><li>El fet de Montfred, les persones que signen les galerades, el teletip i les publicacions de la xarxa són inventats per a l'activitat.</li><li>Es deixen fora els tipus de notícia, l'entrevista i la recerca de fonts.</li></ul></details><details class="doc-sec"><summary>Autoria i ús de la IA</summary><ul><li>Ús de la IA: grau N3, cocreació, del Marc General de la IA de Jesuïtes Educació.</li><li>Una persona ha triat què s'ensenya, l'escenari i la dinàmica, ha corregit cada versió i ha aprovat cada fase. La IA ha generat el codi i els textos.</li><li>Versió de prova: la revisió humana dels textos, de les regles i de les fonts és pendent.</li><li>© Fundació Jesuïtes Educació. Tots els drets reservats: no es pot copiar, modificar ni fer servir fora de FJE sense permís.</li><li>Textos, fets i codi propis. Cap material aliè ni cap petició a tercers; la veu d'«Escolta-la» és la del navegador.</li></ul></details>
+<footer class="peu"><details><summary>Per al docent</summary><ul class="doc-fitxa"><li><b>Etapa i curs:</b> TQE, 4t d'ESO</li><li><b>Matèria:</b> Llengua (gèneres periodístics) i Ciències socials, dins de la fitxa «Què amagava el Mundial de futbol de Qatar?»</li><li><b>Quan:</b> abans del bloc 2 de la fitxa (la notícia per a la revista)</li><li><b>Durada:</b> quatre capítols d'uns quinze minuts (estimació): una sessió, o dues amb la posada en comú</li><li><b>Estat del recurs:</b> en proves: encara no l'ha revisat cap docent de la matèria ni s'ha provat amb alumnat</li><li><b>Introducció:</b> catorze segons en 3D, amb so, després d'escriure el nom: Carme saluda i diu qui és. Es pot saltar i tornar a veure. Si l'ordinador no la pot mostrar o té activat «reduir el moviment», no surt i la salutació queda escrita. No s'ha provat als ordinadors de l'escola</li><li><b>Comentaris:</b> a l'artefacte de claude.ai, al peu de cada pantalla, «Comenta el material»: es desen amb el nom de qui comenta i la pantalla. La còpia pública de recursos-aula no té aquest quadre. Al resum final, l'alumnat pot dir si el material l'ha ajudat i què hi canviaria: és voluntari, no compta per a la nota i va dins del resum que lliura</li></ul><details class="doc-sec" open><summary>Objectius</summary><ol><li>Reconèixer en una notícia el titular, el subtítol, l'entradeta i el cos, i trobar les 6W a l'entradeta.</li><li>Distingir els fets que es poden comprovar de les opinions, i la veu d'una font (una cita) de la veu de qui escriu.</li><li>Escriure un titular i una entradeta a partir d'un teletip, ordenar el cos de més a menys important i adaptar la notícia a cada mitjà, sense opinions de qui escriu.</li></ol></details><details class="doc-sec"><summary>La idea que el recurs fa trontollar</summary><ul><li><b>«Una notícia pot explicar el fet amb la visió de qui escriu; una opinió dita amb seguretat ja és un fet».</b> Es veu quan trien per a la portada la galerada que «diu clarament el que en pensa qui escriu», o quan diuen que la publicació del veí és una notícia.</li><li><b>«N'hi ha prou d'explicar-ho tot en ordre».</b> Es veu quan trien la galerada que comença per una anècdota, o quan deixen les dades bàsiques per al final de la seva entradeta.</li><li>Font: suposició, recolzada en el bloc 1 de la fitxa de Qatar, que demana comparar tres mitjans perquè la diferència entre informar i opinar no és evident.</li></ul></details><details class="doc-sec"><summary>Com és el taller</summary><ul><li>Quatre capítols, que es poden fer sols. En ordre, van del cas a la regla i de llegir a escriure. Una franja diu sempre el rol, els passos i quan s'ha acabat.</li><li><b>18:40 · La taula del cap.</b> L'alumnat fa pràctiques amb Carme Bosch, la redactora en cap (un personatge). Primer prediu quina galerada va a la portada i per què. Ella revisa la galerada 1 en veu alta i diu què espera; la 2 es revisa amb ella al costat, per passades i amb pistes; la 3, sense ajuda.</li><li><b>19:30 · La redacció.</b> Escriuen l'entradeta a partir del teletip, després el titular pels quatre trets, el subtítol i l'ordre del cos. Carme Bosch els la torna amb marques, sense nota.</li><li><b>20:40 · La publicació.</b> La mateixa notícia en paper i al web, amb una pregunta sobre què hi afegeix cada pàgina, i a la ràdio, on s'ha de reescriure perquè s'entengui només d'oir-la i es cronometra la lectura.</li><li><b>21:30 · La xarxa.</b> A les tres primeres publicacions, qui ho diu, quan passa i d'on surt la dada; a totes, notícia, opinió o rumor, i si la compartirien. Al final, un resum per copiar o imprimir.</li><li>No es desa res: si cal conservar la feina, el resum final es copia o s'imprimeix.</li></ul></details><details class="doc-sec"><summary>Abans</summary><ul><li><b>Material real a la vista:</b> un diari en paper del dia i la portada d'un diari digital, i la fitxa de Qatar (bloc 1, annex 1 i la graella de la notícia).</li><li><b>Pregunta a tot el grup:</b> «Què fa que un text sigui una notícia, i com l'escric perquè informi sense dir-hi la meva opinió?»</li><li>Cada persona apunta al full de registre la seva predicció i el perquè quan ha llegit les tres galerades, abans de triar-la al taller.</li></ul></details><details class="doc-sec"><summary>Durant</summary><ul><li><b>Cinc minuts de joc lliure,</b> en parelles i sense consigna: llegir les tres galerades, obrir «Paraules de l'ofici» i passejar pels capítols.</li><li><b>Preguntes obertes:</b><ol><li>Si dos diaris expliquen el mateix fet, com sabeu quin informa i quin opina?</li><li>Per què les 6W van a l'entradeta i no al final? Què sap qui només llegeix el titular i l'entradeta?</li><li>Una opinió dita amb seguretat és un fet? Com ho podeu comprovar?</li><li>Què canvia quan la notícia s'ha de dir a la ràdio, i què no pot canviar mai?</li></ol></li></ul><p><b>Què mirar mentre hi treballen</b></p><p>Senyals que ho estan entenent:</p><ul><li>Abans de donar el veredicte, busquen les 6W a l'entradeta i no a tot el text.</li><li>Diuen «això no es pot comprovar» davant d'una opinió, i no «això no m'agrada».</li><li>Reescriuen l'entradeta quan Carme Bosch els la torna, en lloc d'esborrar-la i copiar el teletip.</li></ul><p>Senyals de joc que no porta enlloc:</p><ul><li>Toquen trossos de la galerada a l'atzar fins que surt la resposta «amb ajuda».</li><li>Enganxen el teletip sencer a l'entradeta.</li><li>Classifiquen les publicacions de la xarxa sense llegir-les.</li></ul></details><details class="doc-sec"><summary>Després</summary><ul><li><b>Posada en comú</b> a partir del full de registre: quina galerada havien triat i per què, i què han hagut de canviar de la seva notícia.</li><li><b>Bloc 2 de Qatar:</b> cada grup escriu la notícia per a la revista amb les fonts reals de la fitxa.</li><li><b>Coavaluació:</b> cada grup fa de redacció en cap de la notícia d'un altre, amb la graella de la fitxa i les tres eines de la galerada 3: opinions, 6W i ordre.</li><li><b>Per comentar:</b> la graella de Qatar demana un titular «original i que atrau l'atenció»; el taller demana que sigui literal. On és la frontera entre atraure i opinar?</li><li><b>Per comentar:</b> la publicació 4 és un comunicat de l'Ajuntament. El taller la compta com a notícia perquè diu qui, què, quan i on, però qui informa és la font mateixa. Què faria un diari abans de publicar-la?</li></ul></details><details class="doc-sec"><summary>Evidència per a l'avaluació formativa</summary><ul><li><b>Autoavaluació:</b> al full de registre, cada persona compara la seva predicció amb el que ha descobert, i diu què ha hagut de canviar de la seva notícia.</li><li><b>Coavaluació:</b> la notícia de Qatar d'un altre grup, amb la graella de la fitxa.</li><li><b>Heteroavaluació:</b> el professorat llegeix el cas nou del full de registre i el resum del taller, i en fa el retorn.</li><li>Criteris del currículum: per contrastar amb el decret de 4t d'ESO.</li><li>El taller no corregeix ni qualifica: dona un retorn per revisar la notícia. La qualificació, si n'hi ha, la posa el professorat.</li></ul></details><details class="doc-sec"><summary>Resposta del cas nou del full de registre</summary><ul><li><b>Titular</b> (una resposta possible): «La biblioteca de Montfred obrirà fins a les 23 h durant els exàmens». Té verb, és literal i no opina.</li><li><b>Entradeta</b> (una resposta possible): «L'Ajuntament de Montfred obrirà la sala d'estudi de la biblioteca municipal fins a les 23 h del 2 al 20 de juny, amb una persona de vigilància a la nit, perquè l'alumnat demanava un lloc per estudiar durant els exàmens.» És una sola frase i respon les 6W.</li><li>Les dades de context (les places i l'horari d'ara) i la declaració de la bibliotecària van al cos, no a l'entradeta.</li><li><b>La frase que opina:</b> les opinions són «per fi», «una gran idea» i el signe d'exclamació. Reescrita: «La biblioteca obrirà fins a les 23 h durant els exàmens de juny.»</li><li><b>La publicació:</b> és un rumor, com la tercera publicació de la xarxa: «diuen» no diu de qui són les paraules. Abans de compartir-la, es busca d'on surt (l'Ajuntament, la biblioteca).</li></ul></details><details class="doc-sec"><summary>Què compta el taller i què no</summary><p>El taller compta el que es pot comptar, i el que no, ho ha de mirar una persona.</p><ul><li>Les regles del gènere surten de l'annex 1 de la fitxa de Qatar («Què és i com fer una notícia?»): les 6W a l'entradeta, la piràmide invertida (de més a menys), els components i l'estil.</li><li>El titular es mira per quatre trets que la guia del gènere notícia del corpus de FJE manté a tots els nivells: informa, és literal, té verb i no opina. A més, torna a redacció el titular de més de 12 paraules: és una decisió per a aquest recurs, entre el normal de l'annex de Qatar (de 6 a 10) i el màxim de la guia a B1 (15; 10 a A1 i 18 a B2). També hi torna el titular que copia una frase sencera del teletip.</li><li>Els verbs i les expressions en sentit figurat surten de llistes tancades fetes per a l'activitat, no exhaustives: un verb que no hi sigui pot fer dir que no n'hi ha, i llavors cal llegir el titular.</li><li>El comptador de les 6W busca les dades del teletip a l'entradeta, per les paraules que les diuen. Una entradeta que digui el mateix amb altres paraules pot sortir incompleta. Llavors el taller ensenya les paraules del teletip i l'alumnat pot confirmar que la dada ja hi és («habilitarà» per «obrirà»); el resum diu quantes n'ha confirmat. El taller no pot comprovar aquesta confirmació: convé que el professorat la llegeixi.</li><li>Les opinions surten d'una llista tancada feta per a l'activitat, que no és exhaustiva: n'hi pot haver que no detecti, i el signe d'exclamació compta com a opinió. Una opinió entre cometes, amb un verb de dir i un nom al costat, és de qui parla i no es marca. Hi ha dues llistes més, també tancades: verbs i expressions que jutgen sense adjectius («abandona», «arriba tard») i paraules que no diuen de qui són («tothom diu», «segons fonts»). Quan les llistes ja no hi troben res, l'alumnat llegeix la seva notícia i hi toca el que hi veu; Carme no la passa a impressió fins aleshores. El taller no pot comprovar aquesta lectura.</li><li>Les dades es comparen amb el teletip pels números (en xifres o en lletres), pels mesos i pels dies de la setmana, també al guió de la ràdio. Un motiu que no surt al teletip es marca, i l'alumnat l'hi ha de comparar: la llista no distingeix «en reparació», que diu el mateix, de «per una inundació», que és un altre motiu. Si l'alumnat ho confirma sense mirar-ho, passa; una altra persona també pot passar.</li><li>De l'escriptura, la llista només veu algunes faltes (accents, majúscules dels noms propis i lletres canviades respecte del teletip), una part repetida, paraules col·loquials i la concordança de l'article. No veu la coherència ni la cohesió: per això, abans d'enviar, l'alumnat rellegeix la notícia i marca cinc comprovacions, i convé la coavaluació o la revisió del professorat.</li><li>A les galerades, cada paraula es toca per separat: el tall dels trossos no diu on és l'opinió. Una galerada compta com a llegida quan s'ha vist fins al final i ha estat oberta uns 0,2 segons per paraula.</li><li>La durada de la ràdio és una aproximació (uns 2,5 mots per segon). El cronòmetre mesura la lectura de debò.</li><li>El fet de Montfred, les persones que signen les galerades, el teletip i les publicacions de la xarxa són inventats per a l'activitat.</li><li>Es deixen fora els tipus de notícia, l'entrevista i la recerca de fonts.</li></ul></details><details class="doc-sec"><summary>Autoria i ús de la IA</summary><ul><li>Ús de la IA: grau N3, cocreació, del Marc General de la IA de Jesuïtes Educació.</li><li>Una persona ha triat què s'ensenya, l'escenari i la dinàmica, ha corregit cada versió i ha aprovat cada fase. La IA ha generat el codi i els textos.</li><li>Versió de prova: la revisió humana dels textos, de les regles i de les fonts és pendent.</li><li>© Fundació Jesuïtes Educació. Tots els drets reservats: no es pot copiar, modificar ni fer servir fora de FJE sense permís.</li><li>Textos, fets i codi propis. Cap material aliè ni cap petició a tercers; la veu d'«Escolta-la» és la del navegador.</li></ul></details>
 <p><a class="b" href="full-registre.html" target="_blank" rel="noopener">Full de registre</a></p></details>
 <p class="petit">La redacció d'un diari · En proves · Fets inventats per a l'activitat · No desa la feina · © Fundació Jesuïtes Educació, tots els drets reservats</p></footer>
 <section id="intro" aria-label="Introducció" hidden>
@@ -1516,7 +1536,7 @@ const GALERADES = [
       "La presidenta del Club Esportiu Montfred, Laia Soler, va explicar que l'entitat busca un camp per jugar els partits de casa. Uns 180 jugadors i jugadores fan servir el camp cada setmana.",
       "La grada es va construir el 1987 i té capacitat per a 600 persones. L'obra costarà 240.000 euros."],
     ordre: [0, 1, 2],
-    motiu: "Informa: les sis W són a l'entradeta, el cos va de més a menys, la cita diu qui la diu i no hi ha cap opinió de qui escriu." },
+    motiu: "Informa: les 6W a l'entradeta, el cos de més a menys, la cita amb qui la diu i cap opinió de qui escriu." },
   { id: "g2", signa: "Pau Riera",
     titular: "{v:Per fi!} Montfred tanca el seu {v:vergonyós} camp de futbol",
     subtitol: "Després d'anys de {v:deixadesa}, l'Ajuntament reacciona {v:tard i malament}",
@@ -1524,7 +1544,7 @@ const GALERADES = [
     cos: ["{o:Tothom sabia} que la grada estava malament. Les obres costaran {v:una fortuna que podria haver-se estalviat}.",
       "{c:«La seguretat del públic és el primer», diu ara l'alcaldessa, Núria Ferrer}."],
     ordre: [0, 1],
-    motiu: "Opina: el mateix fet, amb opinions de qui escriu i una que no diu de qui és. A l'entradeta falten quan, on, com i per què." },
+    motiu: "Opina: amb opinions de qui escriu i una que no diu de qui és. A l'entradeta falten quan, on, com i per què." },
   { id: "g3", signa: "Iu Serra",
     titular: "Un dimarts qualsevol al camp de Montfred",
     subtitol: "Una esquerda a la grada",
@@ -1532,7 +1552,7 @@ const GALERADES = [
     cos: ["L'endemà, un equip tècnic hi va passar el matí fent fotografies i mesures. Al vespre, el club va avisar les famílies dels equips.",
       "{w-qui:L'Ajuntament} ha anunciat que {w-que:tancarà el camp} {w-quan:de l'1 d'abril al 30 de juny} {w-perque:per reparar la grada}."],
     ordre: [1, 0],          // el paràgraf de les dades (el 2n del cos) hauria d'anar abans
-    motiu: "Explica els fets per ordre de temps: comença per una anècdota i les dades bàsiques arriben a l'últim paràgraf. Va de menys a més important, al revés d'una notícia." },
+    motiu: "Va per ordre de temps: comença per una anècdota i les dades bàsiques arriben a l'últim paràgraf, al revés d'una notícia." },
 ];
 
 // Parteix un text amb marques en trossos: { t, k } (k: "", "v", "o", "c" o "w-…").
@@ -1599,7 +1619,9 @@ function perConfirmar(camp, text, conf = []) {
 // ---------- el que es pot comptar ----------
 const paraules = (s) => String(s || "").trim().split(/\s+/).filter((x) => /[\p{L}\p{N}]/u.test(x)).length;
 // El titular es jutja per quatre trets que la skill «write-noticia» del corpus manté a tots els nivells
-// (informa, és literal, té verb, no opina); la llargada canvia amb el nivell i aquí només es diu, no es jutja.
+// (informa, és literal, té verb, no opina). La llargada canvia amb el nivell: aquí, més de MAX_TITULAR paraules torna a
+// redacció (decisió de Miquel, 25-12-2026: entre el normal de l'annex de Qatar, de 6 a 10, i el màxim de la guia a B1, 15).
+const MAX_TITULAR = 12;
 const TRETS = [["informa", "Informa"], ["literal", "Literal"], ["verb", "Té verb"], ["noOpina", "No opina"]];
 // Sentit figurat: llista tancada feta per a l'activitat, no exhaustiva (ho diu «Sobre aquest model»)
 const FIGURAT = ["guerra", "batalla", "terratremol", "tsunami", "bomba", "oasi", "paradis", "infern", "malson", "somni", "miracle", "odissea",
@@ -1646,6 +1668,14 @@ const VALORATIVES = ["per fi", "era hora", "ja era hora", "vergonyos", "vergonyo
   "meravellos", "meravellosa", "precios", "preciosa", "injust", "injusta", "absurd", "absurda", "ridicul", "ridicula", "escandalos", "escandalosa", "per sort", "malauradament",
   "afortunadament", "sens dubte", "evidentment", "obviament", "tothom sap", "tothom sabia", "es clar que", "boniquissim", "espectacular", "brutal", "fatal", "tard i malament", "per desgracia",
   "bona noticia", "mala noticia", "gran noticia", "una gran", "fantastic", "fantastica", "genial", "encertat", "encertada", "gran idea", "lamentablement", "escandol", "bona decisio", "encerta", "encerten", "per culpa", "incompetencia", "incompetent"];
+// Opinió sense adjectius: verbs i expressions que jutgen el que ha passat («abandona els equips», «arriba tard»).
+// Llista tancada feta per a l'activitat, no exhaustiva, com la de dalt.
+const JUTGEN = /(?<![a-z])(abandon[a-z]*|oblid[a-z]*|menyspre[a-z]*|malbarat[a-z]*|castig[a-z]*|ignor(?:a|en|at|ada|ats|ades|ar|ara|aran)|deix(?:a|en|at|ada|ats|ades) de banda|arriba(?:ra|n|ran)? tard|massa tard|tard)(?![a-z])/g;
+// Paraules que no diuen de qui són («tothom diu», «diuen que», «segons fonts municipals»): una notícia diu la font amb nom.
+// «Tothom sap» i «tothom sabia» ja són a la llista d'opinions.
+const SENSE_NOM = /(?<![a-z])(tothom (?:diu|creu|pensa|comenta|ho diu)|(?:molta gent|molts veins|alguns veins|hi ha qui) (?:diu|diuen|creu|creuen|pensa|pensen|asseguren|comenten)|(?:diuen|es diu|es comenta|corre la veu) que|segons (?:fonts|algunes fonts|diverses fonts|alguns|molts|diversos|la gent|els veins|veins|rumors)|fonts (?:municipals|properes|oficials|oficioses|consultades))(?![a-z])/g;
+const perLlistes = (text) => " " + pla(text).replace(/[«»"“”.,;:!?¡¿'’]/g, " ").replace(/\s+/g, " ") + " ";
+const fontsSenseNom = (text) => [...new Set([...perLlistes(senseCites(text)).matchAll(SENSE_NOM)].map((m) => m[1]))];
 // L'opinió tal com és escrita al text (pla() no canvia la llargada d'un text en NFC): per citar-la amb accents
 function original(text, v) {
   if (v === "!") return "!";
@@ -1677,6 +1707,7 @@ const valoracions = (text) => opinionsDe(senseCites(text));
 function opinionsDe(text) {
   const p = " " + pla(text).replace(/[«»"“”.,;:!?¡¿'’]/g, " ") + " ";
   const trobades = VALORATIVES.filter((v) => p.includes(" " + v.trim() + " ") || (v.endsWith(" ") && p.includes(" " + v)));
+  for (const m of perLlistes(text).matchAll(JUTGEN)) trobades.push(m[1]);
   if (/!/.test(text)) trobades.push("!");
   return [...new Set(trobades)];
 }
@@ -1704,12 +1735,14 @@ const UNITATS = { dos: 2, dues: 2, tres: 3, quatre: 4, cinc: 5, sis: 6, set: 7, 
   vint: 20, trenta: 30, quaranta: 40, cinquanta: 50, seixanta: 60, setanta: 70, vuitanta: 80, noranta: 90 };
 const MOT_N = `(?:${[...Object.keys(UNITATS), "cent", "cents", "centes", "mil"].sort((a, b) => b.length - a.length).join("|")})`;
 const EN_LLETRES = new RegExp(`(?<![\\p{L}-])${MOT_N}(?:(?:-i-|-|\\s+)(?:${MOT_N}|un|una)(?![\\p{L}]))*(?![\\p{L}-])`, "giu");
+// darrere d'un número: una hora o una data («nou de la nit», «set de maig», «deu h»)
+const DESPRES_N = new RegExp(`^\\s+(?:de la (?:tarda|nit)|del (?:matí|mati|vespre)|h(?!\\p{L})|hores|d['’](?:abril|agost|octubre)|de (?:${MESOS.filter((m) => !/^[aeiou]/.test(m)).join("|")}))`, "iu");
 function numerosEnLletres(text) {
   const t = String(text || "").replace(/cent per cent/gi, (x) => " ".repeat(x.length)), surt = [];
   for (const m of t.matchAll(EN_LLETRES)) {
     // «vint-i-u», «vint-i-una» i «quaranta un» sumen; «dos quarts» o «dos una» no arriben aquí com un sol número
     const mots = m[0].toLowerCase().split(/-i-|-|\s+/), i = m.index, f = i + m[0].length;
-    if (mots.length === 1 && ["nou", "deu", "set"].includes(mots[0]) && !/^\s+\p{L}+s(?!\p{L})/u.test(t.slice(f))) continue;
+    if (mots.length === 1 && ["nou", "deu", "set"].includes(mots[0]) && !/^\s+\p{L}+s(?!\p{L})/u.test(t.slice(f)) && !DESPRES_N.test(t.slice(f)) && !/(?<!\p{L})(?:a|les)\s+$/iu.test(t.slice(Math.max(0, i - 6), i))) continue;
     let tot = 0, ara = 0;
     for (const w of mots) { if (w === "mil") { tot += (ara || 1) * 1000; ara = 0; } else if (/^cent/.test(w)) ara = (ara || 1) * 100; else ara += UNITATS[w] || 1; }
     surt.push({ n: String(tot + ara), t: m[0], i, f });
@@ -1845,6 +1878,17 @@ function escriptura(text) {
   return parts.join("; ");
 }
 
+// El titular copia una frase sencera del teletip: hi ha seguides el 80 % de les paraules d'una frase de 10 o més.
+// Fer servir les paraules del teletip no és copiar («El poliesportiu de la Serra obrirà els dissabtes» és un bon titular).
+function copiaTeletip(s) {
+  const t = " " + mots(pla(s)).join(" ") + " ";
+  for (const l of TELETIP.linies) for (const f of l.split(/(?<=[.:])\s+/)) {
+    const w = mots(pla(f)), n = Math.ceil(w.length * 0.8);
+    if (w.length < 10) continue;
+    for (let i = 0; i + n <= w.length; i++) if (t.includes(" " + w.slice(i, i + n).join(" ") + " ")) return f.trim();
+  }
+  return "";
+}
 const CITA_SENSE_NOM = "Si és una cita, digues de qui és.";
 // El retorn del cap sobre una notícia escrita: llista de marques, sense nota
 function retornCap(n, conf = []) {
@@ -1853,10 +1897,16 @@ function retornCap(n, conf = []) {
   if (!t.n) surt.push({ k: "titular", ok: false, text: "Falta el titular." });
   else if (titularOk(t)) surt.push({ k: "titular", ok: true, text: `El titular informa${conf.includes("t") ? " (ho has confirmat tu amb el teletip)" : ""}, és literal, té verb («${t.quin}») i no opina: cap paraula de les llistes. Les llistes no ho tenen tot: rellegeix-lo.` });
   else {
-    if (!t.informa) surt.push({ k: "t-informa", ok: false, conf: perConfirmar("titular", n.titular, conf), text: t.nega ? "El titular nega el fet: el teletip diu que obrirà. Contrasta'l amb el teletip." : "La llista no troba el fet al titular (què passa i una altra dada: qui, on, quan…): qui només llegeix el titular s'ha de quedar amb el fet. Si el dius amb altres paraules, comprova-ho amb el teletip." });
+    if (!t.informa) surt.push({ k: "t-informa", ok: false, conf: perConfirmar("titular", n.titular, conf), text: t.nega ? "El titular nega el fet: el teletip diu que obrirà. Contrasta'l amb el teletip." : "Al titular, la llista no hi troba el fet. Si el dius d'una altra manera, compara'l amb el teletip." });
     if (!t.literal) surt.push({ k: "t-literal", ok: false, text: t.figurat.length ? `Sentit figurat al titular: ${cometes(t.figurat, n.titular)}. El fet, amb les paraules justes.` : "El titular d'una notícia no pregunta ni deixa en suspens: afirma el fet." });
     if (!t.verb) surt.push({ k: "t-verb", ok: false, text: "La llista no hi troba cap verb que digui què passa: si n'hi ha, rellegeix el titular." });
     if (!t.noOpina) surt.push({ k: "t-opina", ok: false, text: `El titular opina: ${cometes(t.valoracions, n.titular)}.${citaSenseNom(n.titular) ? " " + CITA_SENSE_NOM : ""}` });
+  }
+  if (t.n > MAX_TITULAR) surt.push({ k: "t-llarg", ok: false, text: `El titular fa ${t.n} paraules: ha de dir el fet en ${MAX_TITULAR} o menys. La resta va al subtítol i a l'entradeta.` });
+  if (copiaTeletip(n.titular)) surt.push({ k: "t-copia", ok: false, text: "El titular copia una frase sencera del teletip: s'escriu amb paraules teves." });
+  for (const [k, camp, nom] of [["t-font", "titular", "Al titular"], ["subtitol", "subtitol", "Al subtítol"], ["e-font", "entradeta", "A l'entradeta"]]) {
+    const f = fontsSenseNom(n[camp]);
+    if (f.length) surt.push({ k, ok: false, text: `${nom}, ${cometes(f, n[camp])}: no diu qui ho diu. Una notícia diu la font amb nom, com «l'Ajuntament» o «Laia Soler».` });
   }
   if (etiquetesTeletip(n.titular).length) surt.push({ k: "t-literal", ok: false, text: `Hi ha etiquetes del teletip al titular («${etiquetesTeletip(n.titular)[0]}»): s'escriu amb paraules teves.` });
   if (n.entradeta.trim() && !esFrase(n.entradeta)) surt.push({ k: "frase", ok: false, text: "L'entradeta ha de ser una frase: comença en majúscula, té un verb i acaba en punt." });
@@ -1881,7 +1931,7 @@ function retornCap(n, conf = []) {
   }
   const falten = W6.filter(([k]) => !w.includes(k)).map(([, nom]) => nom.toLowerCase());
   const meves = W6.filter(([k]) => conf.includes("e:" + k)).map(([, nom]) => nom.toLowerCase()), nous = w.includes("qui") ? [] : nomsNous(n.entradeta);
-  surt.push({ k: "6w", ok: !falten.length, conf: perConfirmar("entradeta", n.entradeta, conf), text: falten.length ? `A l'entradeta hi ha ${w.length} de les 6W. Falten: ${falten.join(", ")}. Si ho dius amb altres paraules, comprova-ho tu: la llista no ho reconeix tot.${nous.length ? ` ${nous.map((x) => "«" + x + "»").join(", ")} no surt al teletip.` : ""}${!w.includes("perque") && motiusNous(n.entradeta).length ? " " + motiuText(motiusNous(n.entradeta)) : ""}` : `L'entradeta respon les 6W${meves.length ? ` (confirmat per tu amb el teletip: ${meves.join(", ")})` : ""}.` });
+  surt.push({ k: "6w", ok: !falten.length, conf: perConfirmar("entradeta", n.entradeta, conf), text: falten.length ? `A l'entradeta hi ha ${w.length} de les 6W; falten ${falten.length > 1 ? falten.slice(0, -1).join(", ") + " i " + falten[falten.length - 1] : falten[0]}. Comprova-ho amb el teletip.${nous.length ? ` ${nous.map((x) => "«" + x + "»").join(", ")} no surt al teletip.` : ""}${!w.includes("perque") && motiusNous(n.entradeta).length ? " " + motiuText(motiusNous(n.entradeta)) : ""}` : `L'entradeta respon les 6W${meves.length ? ` (confirmat per tu amb el teletip: ${meves.join(", ")})` : ""}.` });
   surt.push({ k: "valoracions", ok: !v.length, text: v.length ? `Opinions al subtítol o a l'entradeta: ${cometes(v, [n.subtitol, n.entradeta].join(" "))}. Qui llegeix s'ha de fer el seu judici.${citaSenseNom(n.subtitol) || citaSenseNom(n.entradeta) ? " " + CITA_SENSE_NOM : ""}` : "Cap paraula de la llista d'opinions al subtítol ni a l'entradeta. La llista no les té totes: rellegeix-les." });
   if (n.cos && n.cos.length) surt.push({ k: "ordre", ok: ordreCos(n.cos), text: ordreCos(n.cos) ? "El cos va de més a menys: el context («Uns 180 jugadors…»), al final." : "El paràgraf de context («Uns 180 jugadors…») hauria d'anar al final del cos: és el detall menys important." });
   return surt;
@@ -1918,7 +1968,7 @@ const PREGUNTES = [["qui", "Qui ho diu?"], ["quan", "Quan passa?"], ["font", "D'
 const PUBLICACIONS = [
   { qui: "@diarimontfred", nom: "Diari de Montfred", perfil: "diari local", marcat: "Montfred tanca el camp municipal {quan:de l'1 d'abril al 30 de juny} per reparar la grada. Les obres costaran 240.000 euros.", es: "noticia",
     resp: { qui: "nom", quan: "quan", font: "nom" },
-    exp: { qui: "El Diari de Montfred, un diari que signa el que publica.", quan: "De l'1 d'abril al 30 de juny.", font: "Del diari mateix, que hi posa el nom: es pot anar a la notícia sencera." },
+    exp: { qui: "El Diari de Montfred, un diari que signa el que publica.", quan: "De l'1 d'abril al 30 de juny.", font: "Del Diari de Montfred, que la signa: un mitjà que respon del que publica." },
     per: "Diu qui, què, quan i per què, i la publica un diari que signa el que diu." },
   { qui: "@unveidemontfred", nom: "Un veí", perfil: "perfil personal", marcat: "Quina vergonya de camp, ja era hora que el tanquessin!!", es: "opinio",
     resp: { qui: "nom", quan: null, font: null },
@@ -1932,8 +1982,8 @@ const PUBLICACIONS = [
     per: "Informa d'un fet amb data i lloc, i diu qui ho diu: l'Ajuntament mateix. És un comunicat oficial; un diari en faria la notícia contrastant-lo." },
   { qui: "@equipinfantilmtf", nom: "Equip infantil", perfil: "compte de l'equip", text: "Ens deixen tres mesos sense camp. Ningú no pensa en els equips petits.", es: "opinio",
     per: "Barreja un fet (tres mesos sense camp) amb una opinió de l'equip que generalitza («ningú no pensa»)." },
-  { qui: "@ultimahora_cat24", nom: "Última hora", perfil: "compte anònim, creat fa una setmana", text: "ÚLTIMA HORA: l'alcaldessa dimiteix per l'escàndol del camp.", es: "rumor",
-    per: "No diu d'on surt, cap altre compte ho diu i «escàndol» és una opinió. Abans de compartir, es busca d'on surt." },
+  { qui: "@ultimahora_cat24", nom: "Última hora", perfil: "compte anònim, creat fa una setmana · compartida 2.300 vegades", text: "ÚLTIMA HORA: l'alcaldessa dimiteix per l'escàndol del camp.", es: "rumor",
+    per: "No diu d'on surt i «escàndol» és una opinió. Que l'hagin compartida 2.300 vegades no la fa certa." },
 ];
 for (const p of PUBLICACIONS) if (p.marcat) p.text = net(p.marcat);
 const AMB_PREGUNTES = PUBLICACIONS.filter((p) => p.resp).length;
@@ -1946,7 +1996,7 @@ const COMPARTIR = {
 };
 
 
-return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT, GALERADES, MAX_FRASE_RADIO, MIN_GUIO, MOTS_PER_SEGON, PREGUNTES, PUBLICACIONS, TELETIP, TRETS, VALORATIVES, W6, afegeixDada, citaSenseNom, colloquial, concordanca, esFrase, escriptura, etiquetesTeletip, faltes, fetGuardat, frases, lligada, marquesDe, massaRapid, mmss, motiuPendent, motiuText, motiusNous, negaFet, net, nomsPropis, numerosEnLletres, ordreCos, original, paraules, perConfirmar, pla, radio, repeteix, repetit, retornCap, senseCites, sisW, titularOk, trets, trossos, valoracions, veredicteCorrecte, xifresNoves };
+return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT, GALERADES, MAX_FRASE_RADIO, MAX_TITULAR, MIN_GUIO, MOTS_PER_SEGON, PREGUNTES, PUBLICACIONS, TELETIP, TRETS, VALORATIVES, W6, afegeixDada, citaSenseNom, colloquial, concordanca, copiaTeletip, esFrase, escriptura, etiquetesTeletip, faltes, fetGuardat, fontsSenseNom, frases, lligada, marquesDe, massaRapid, mmss, motiuPendent, motiuText, motiusNous, negaFet, net, nomsPropis, numerosEnLletres, ordreCos, original, paraules, perConfirmar, pla, radio, repeteix, repetit, retornCap, senseCites, sisW, titularOk, trets, trossos, valoracions, veredicteCorrecte, xifresNoves };
 })();
 
 (() => {
@@ -2006,6 +2056,10 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     ordre: {}, ver: {}, verMsg: {}, eines3: new Set(), toques: {}, ajuda: {},
     // capítol 2
     p2i: 0, nota: { titular: "", subtitol: "", entradeta: "", cos: ["context", "declaracio", "monitors"] }, retorn: null, enviat: false, tlObert: null, revisa: [], conf: [],
+    // la lectura de qui escriu, quan les llistes ja no hi troben res (lect), i quantes paraules hi ha trobat en total (l2n)
+    lect: null, l2n: 0,
+    // capítol 1: quan s'ha obert cada galerada i si se n'ha vist el final (una galerada compta com a llegida amb les dues coses)
+    obertaDes: {}, finalVist: {}, guiaPlega: false,
     // capítol 3
     mitja: "paper", tria3: { paper: {}, web: {} }, comprovat: {}, prova3: {}, intents3: {}, guio: null, crono: null, llegit: null,
     // capítol 4
@@ -2062,6 +2116,8 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     const m = o.marques ? o.marques(x) : S.marca[g.id + id];
     const nota = m && m.nota ? `<span class="nota${m.verd ? " verd" : ""}${m.escapat ? " escapat" : ""}">${esc(m.nota)}</span>` : "";
     const [, ab, nucli, de] = x.t.match(/^(\s*)([\s\S]*?)(\s*)$/);   // els espais de les vores, fora del tros, perquè el text parteixi bé
+    // mentre no està marcat, cada paraula es toca per separat: si el tros sencer fos un sol botó, el tall ja diria on és l'opinió
+    if (o.toc && !m) return x.t.split(/(\s+)/).map((w, k) => (/[\p{L}\p{N}]/u.test(w) ? `<span role="button" tabindex="0" class="tros toc" data-t="${esc(id)}" data-mot="${k}">${esc(w)}</span>` : esc(w))).join("");
     const cls = "tros" + (m ? " marcat" + (m.verd ? " verd" : "") + (m.ara ? " ara" : "") + (m.escapat ? " escapat" : "") : o.toc ? " toc" : "");
     // un «span» i no un «button»: un botó no parteix a final de línia i, al mòbil, trencava el paràgraf
     return o.toc ? `${ab}<span role="button" tabindex="0" class="${cls}" data-t="${esc(id)}">${esc(nucli)}</span>${nota}${de}` : `${ab}<span class="${cls}">${esc(nucli)}</span>${nota}${de}`;
@@ -2086,8 +2142,29 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     const tota = S.sencera[g.id];
     const llegida = S.llegides[g.id];
     return `<article class="galerada" data-revisa-exclou aria-label="Galerada ${i + 1}${llegida ? ", llegida" : ""}"><div class="g-cap"><span>Galerada ${i + 1} · ${esc(g.signa)}${llegida ? ` <span class="llegida">· llegida</span>` : ""}</span>${escoltaB(g.id)}</div>
-      <h2>${esc(M.net(g.titular))}</h2><p class="sub">${esc(M.net(g.subtitol))}</p><p class="ent">${esc(M.net(g.entradeta))}</p>${tota ? g.cos.map((c) => `<p>${esc(M.net(c))}</p>`).join("") : ""}
+      <h2>${esc(M.net(g.titular))}</h2><p class="sub">${esc(M.net(g.subtitol))}</p><p class="ent">${esc(M.net(g.entradeta))}</p>${tota ? g.cos.map((c, k) => `<p${k === g.cos.length - 1 ? ` data-final="${g.id}"` : ""}>${esc(M.net(c))}</p>`).join("") : ""}
       <button type="button" class="sencera" data-sencera="${g.id}" aria-expanded="${!!tota}">${tota ? "Plega-la" : llegida ? "Torna-la a llegir" : "Llegeix-la sencera"}</button></article>`;
+  }
+  // Una galerada oberta compta com a llegida quan se n'ha vist el final i ha estat oberta el temps de llegir-la
+  // (uns 0,2 s per paraula: unes 300 paraules per minut, una lectura ràpida). Tocar el botó tres cops no la llegeix.
+  const lecturaMs = (g) => (window.REDACCIO_MS_PARAULA ?? 200) * M.paraules([g.titular, g.subtitol, g.entradeta, ...g.cos].map(M.net).join(" "));
+  let obs = null;
+  function llegida(id) {
+    const g = M.GALERADES.find((x) => x.id === id);
+    if (S.llegides[id] || !S.sencera[id] || !S.finalVist[id] || Date.now() - S.obertaDes[id] < lecturaMs(g)) return;
+    S.llegides[id] = true;
+    const tres = $(".tres"), x = tres ? tres.scrollLeft : 0, focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.sencera : null;
+    pinta(); if ($(".tres")) $(".tres").scrollLeft = x; if (focus) enfoca(`[data-sencera="${focus}"]`);
+  }
+  function vigila() {
+    if (obs) obs.disconnect();
+    if (S.cap !== 1 || S.f1 !== "tria" || typeof IntersectionObserver === "undefined") return;
+    obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const id = e.target.dataset.final; S.finalVist[id] = true; llegida(id); } }), { threshold: 0.9 });
+    M.GALERADES.forEach((g) => {
+      if (!S.sencera[g.id] || S.llegides[g.id]) return;
+      const f = $(`[data-final="${g.id}"]`); if (f) obs.observe(f);
+      setTimeout(() => llegida(g.id), Math.max(0, lecturaMs(g) - (Date.now() - S.obertaDes[g.id])) + 50);
+    });
   }
   // ---------- l'entrada, per capes ----------
   const NIT = [
@@ -2124,7 +2201,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     if (S.entra === 0) return `<section class="entra" aria-labelledby="entra-h"><h2 id="entra-h" tabindex="-1">Primer dia de pràctiques al Diari de Montfred</h2>
       <label for="nom">Com et dius?</label><input id="nom" autocomplete="off" maxlength="40" value="${esc(S.nom)}">
       <p class="petit">Només surt a la pantalla i al resum final. No es desa.</p>
-      <div class="row"><button type="button" class="b pri" id="entra-1"${S.introEspera ? " disabled" : ""}>Entra a la redacció</button>${S.introEspera ? '<button type="button" class="b" id="entra-salta">Salta la introducció</button>' : ""}</div>
+      <div class="row"><button type="button" class="b pri" id="entra-1"${S.introEspera ? " disabled" : ""}>Entra</button>${S.introEspera ? '<button type="button" class="b" id="entra-salta">Salta la introducció</button>' : ""}</div>
       ${introPot() ? `<p class="carrega" id="carrega"><progress id="carrega-b" max="100" value="${Math.round(S.introP * 100)}" aria-labelledby="carrega-t"></progress><span id="carrega-t" role="status">${textCarrega()}</span></p>` : motiuIntro() ? `<p class="carrega no" id="carrega">${motiuIntro()}${INTRO().motiu === "moviment" && INTRO().igualment ? ' <button type="button" class="b" id="intro-igualment">Mira-la igualment</button>' : ""}</p>` : ""}</section>`;
     const nom = S.nom.trim();
     // si Carme ja ha saludat a la introducció, aquí no es repeteix la salutació
@@ -2136,14 +2213,14 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
       ${cap}
       <ol class="nit">${CAPS.map(([, h, nm], i) => `<li><span><span class="h">${h}</span> <b>${nm}</b></span><span>${NIT[i][0]}</span></li>`).join("")}</ol>
       <p class="petit">Són les hores de dalt de la pantalla: et diuen on ets a cada moment.</p>
-      <div class="row"><button type="button" class="b pri" id="entra-2">Anem a la taula</button>${introLlesta() ? `<button type="button" class="b" id="entra-intro">${S.introVista ? "Torna a veure la introducció" : "Mira la introducció"}</button>` : ""}</div></section>`;
+      <div class="row"><button type="button" class="b pri" id="entra-2">A la taula</button>${introLlesta() ? `<button type="button" class="b" id="entra-intro">Mira la introducció</button>` : ""}</div></section>`;
   }
   function tria() {
     // per triar, les tres galerades s'han d'haver obert senceres (o escoltat): el titular i l'entradeta sols no diuen prou
     const llegides = M.GALERADES.filter((g) => S.llegides[g.id]).length, totes = llegides === M.GALERADES.length;
     return `<p class="intro">Tres periodistes han escrit el mateix fet: tens les tres ${glos("galerada", "galerades")} a la taula.</p>
       <div class="tres">${M.GALERADES.map(plegada).join("")}</div><p class="llisca">Llisca per veure les altres galerades.</p>
-      <fieldset class="pred"${totes ? "" : ' aria-describedby="falta-llegir"'}><legend>Quina va a la portada de demà?</legend>${totes ? "" : `<p class="petit" id="falta-llegir">Abans de triar, llegeix les tres senceres: n'has llegit ${llegides === 0 ? "cap" : llegides === 1 ? "una" : "dues"} de tres.</p>`}${M.GALERADES.map((g, i) => `<button type="button" class="b${S.pred === i + 1 ? " triat" : ""}" data-pred="${i + 1}" aria-pressed="${S.pred === i + 1}"${S.max1 > 0 || !totes ? " disabled" : ""}>Galerada ${i + 1}</button>`).join("")}</fieldset>
+      <fieldset class="pred"${totes ? "" : ' aria-describedby="falta-llegir"'}><legend>Quina va a la portada de demà?</legend>${totes ? "" : `<p class="petit" id="falta-llegir">Abans de triar, llegeix les tres senceres, fins al final: n'has llegit ${llegides === 0 ? "cap" : llegides === 1 ? "una" : "dues"} de tres.</p>`}${M.GALERADES.map((g, i) => `<button type="button" class="b${S.pred === i + 1 ? " triat" : ""}" data-pred="${i + 1}" aria-pressed="${S.pred === i + 1}"${S.max1 > 0 || !totes ? " disabled" : ""}>Galerada ${i + 1}</button>`).join("")}</fieldset>
       ${S.pred ? `<fieldset class="pred perque" id="perque" tabindex="-1"><legend>Per què?</legend>${PERQUE.map((p, i) => `<button type="button" class="b mini${S.perque === i ? " triat" : ""}" data-perque="${i}" aria-pressed="${S.perque === i}"${S.max1 > 0 ? " disabled" : ""}>${p}</button>`).join("")}</fieldset>` : ""}
       ${S.max1 > 0 ? `<p class="petit">La predicció ja és feta: no es pot canviar.</p>` : ""}${S.pred && S.perque !== null ? `<div class="row fi"><button type="button" class="b pri" data-nav="f1:model">Mira com revisa</button></div>` : ""}`;
   }
@@ -2191,7 +2268,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     const v = S.ver[g.id], r = S.verMsg[g.id], obert = g.id !== "g3" || S.eines3.size >= 2;
     return `<h3 class="ver-h">El ${glos("veredicte", "veredicte")}</h3><p>${obert ? `Amb el que has trobat: la galerada${g.id === "g3" ? ", tal com te l'han donada," : ""} va a impressió o torna a redacció?` : `S'obre quan hagis revisat la galerada amb dues eines${S.eines3.size ? ": en falta una" : ""}.`}</p>
       <div class="row"><button type="button" class="b${v === "redaccio" ? " triat" : ""}" data-ver="redaccio"${obert && !v ? "" : " disabled"}>Torna a redacció</button><button type="button" class="b${v === "impressio" ? " triat" : ""}" data-ver="impressio"${obert && !v ? "" : " disabled"}>A impressió</button></div>
-      ${r ? `<p class="ver ${r.ok ? "ok" : r.pista ? "pista" : "no"}" role="status">${esc(r.text)}</p>` : ""}
+      ${r ? `<div role="status"><p class="ver ${r.ok ? "ok" : r.pista ? "pista" : "no"}">${esc(r.text)}</p>${r.mes ? `<p class="ver-mes">${esc(r.mes)}</p>` : ""}</div>` : ""}
       ${v ? `<div class="row fi">${g.id === "g2" ? `<button type="button" class="b pri" data-nav="f1:g3">Ara, sense ajuda</button>` : `<button type="button" class="b pri" data-nav="f1:fi">Tanca la taula</button>`}</div>` : ""}`;
   }
   const EINES = [["v", "Opinions"], ["w", "6W"], ["o", "Ordre"]];
@@ -2210,9 +2287,9 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     const pred = S.pred ? `Galerada ${S.pred}${S.perque !== null ? `, perquè «${PERQUE[S.perque].toLowerCase()}»` : ""}.${S.pred === 1 ? (S.perque === 0 || S.perque === null ? " L'havies encertada." : ` La galerada l'havies encertada; el motiu, no: ${MOTIU_NO[S.perque]}`) : S.pred === 2 ? " No era la bona: la 2 opina." : " No era la bona: la 3 comença per una anècdota i les dades arriben al final."}` : "No n'has fet cap.";
     return `<div class="resum"><h2>La portada de demà: la galerada 1</h2><p class="sota">${esc(g1.motiu)}</p>
       <dl><dt>La teva predicció</dt><dd>${esc(pred)}</dd>
-      <dt>Què hi havia</dt><dd>A la 2, ${mg2.valoracions} opinions, i a l'entradeta hi falten ${llista(falten)}. A la 3, les dades bàsiques arriben a l'últim paràgraf.</dd>
+      <dt>Què hi havia</dt><dd>A la 2, ${mg2.valoracions} opinions; a l'entradeta hi falten ${llista(falten)}. A la 3, les dades bàsiques arriben al final.</dd>
       <dt>Com ho has fet</dt><dd>${esc(comHoHasFet())}</dd>
-      <dt>La regla</dt><dd><b>Una notícia comença pel més important i explica fets. L'opinió és de qui llegeix.</b></dd></dl>
+      <dt>La regla</dt><dd><b>Una notícia comença pel més important i explica fets: qui llegeix es fa la seva opinió.</b></dd></dl>
       <div class="row"><button type="button" class="b" data-nav="f1:g3">Torna-hi</button><button type="button" class="b fosc" data-cap="2">A la redacció</button></div></div>`;
   }
   const comHoHasFet = () => `Galerada 2, amb ${CAP}: ${comptes("g2")}. Galerada 3, sense ajuda: ${comptes("g3")}${S.pistes3 ? `, ${S.pistes3} ${S.pistes3 === 1 ? "pista" : "pistes"}` : ""}.`;
@@ -2228,9 +2305,11 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     return { html: `<b>Amb ajuda:</b> ${explica}` };
   }
   const comptes = (gid) => { const t = S.toques[gid] || 0, a = S.ajuda[gid] || 0; return t || a ? `${t} ${t === 1 ? "toc que no ho era" : "tocs que no ho eren"}${a ? `, ${a} amb ajuda` : ""}` : "cap toc de més"; };
-  function tocaTros(id) {
+  function tocaTros(id, mot) {
     const g = S.f1 === "g2" ? M.GALERADES[1] : M.GALERADES[2], pref = id.slice(0, id.lastIndexOf("-")), j = +id.slice(id.lastIndexOf("-") + 1);
-    const x = M.trossos(fontDe(g, pref))[j], clau = g.id + id, eina = S.f1 === "g2" ? S.p2 : S.eina, t0 = x.t.trim(), t = esc(t0);
+    // la paraula tocada: en un tros sense marca, el retorn parla d'aquesta paraula i no del tros (no diu on acaba)
+    const x = M.trossos(fontDe(g, pref))[j], paraula = mot !== undefined && x.t.split(/(\s+)/)[+mot], clau = g.id + id + (x.k ? "" : "-" + mot), eina = S.f1 === "g2" ? S.p2 : S.eina;
+    const t0 = (x.k ? x.t : paraula || x.t).trim().replace(/^[«"(]+|[»",.;:!?)]+$/g, "") || x.t.trim(), t = esc(t0);
     let r;
     S.wObert = null; S.msg = "";
     if (eina === "v") {
@@ -2279,8 +2358,8 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     const g = M.GALERADES[2], { id, pref, x } = S.wObert, t = esc(x.t.trim()), bo = x.k.startsWith("w-") ? x.k.slice(2) : "cap";
     const anecdota = !M.trossos(fontDe(g, pref)).some((y) => y.k.startsWith("w-"));   // el paràgraf sense cap dada bàsica
     S.wObert = null;
-    if (k === bo) { S.eines3.add("w"); S.marca[g.id + id] = { k: "w", verd: true, nota: k === "cap" ? "cap W" : NOMW[k].toLowerCase() }; S.ret = { g: g.id, pref, html: k === "cap" ? `Sí: <b>«${t}»</b> no respon cap de les 6W.${anecdota ? " És una anècdota, no el fet." : ""}` : `Sí: respon «${NOMW[k].toLowerCase()}».` }; }
-    else { const r = error("w3" + id, k === "cap" ? "Rellegeix-lo: no respon cap pregunta?" : `Respon «${NOMW[k].toLowerCase()}» del fet que és notícia, o d'una escena que el text explica?`, bo === "cap" ? `<b>«${t}»</b> no respon cap de les 6W.` : `<b>«${t}»</b> respon «${NOMW[bo].toLowerCase()}».`); S.ret = { g: g.id, pref, ...r }; if (!r.pista) S.eines3.add("w"); }
+    if (k === bo) { S.eines3.add("w"); S.marca[g.id + id] = { k: "w", verd: true, nota: k === "cap" ? "cap W" : NOMW[k].toLowerCase() }; S.ret = { g: g.id, pref, html: k === "cap" ? `Sí: <b>«${t}»</b> no respon les 6W del fet que és notícia.${anecdota ? " És una anècdota: explica una escena." : ""}` : `Sí: respon «${NOMW[k].toLowerCase()}».` }; }
+    else { const r = error("w3" + id, k === "cap" ? "Rellegeix-lo: no respon cap pregunta?" : `Respon «${NOMW[k].toLowerCase()}» del fet que és notícia, o d'una escena que el text explica?`, bo === "cap" ? `<b>«${t}»</b> no respon les 6W del fet que és notícia.` : `<b>«${t}»</b> respon «${NOMW[bo].toLowerCase()}».`); S.ret = { g: g.id, pref, ...r }; if (!r.pista) S.eines3.add("w"); }
   }
   function acabaV() {
     const g = M.GALERADES[1], falten = [];
@@ -2304,14 +2383,16 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   }
   function veredicte(v) {
     const g = S.f1 === "g2" ? M.GALERADES[1] : M.GALERADES[2], bo = M.veredicteCorrecte(g), dit = (x) => (x === "impressio" ? "va a impressió" : "torna a redacció");
-    if (v === bo) { S.ver[g.id] = v; S.verMsg[g.id] = { ok: true, text: `Sí: segons les regles de la notícia, ${dit(v)}. ${g.motiu}` }; return; }
+    // el veredicte i el motiu, en dues línies (cada una, curta)
+    if (v === bo) { S.ver[g.id] = v; S.verMsg[g.id] = { ok: true, text: `Sí: segons les regles de la notícia, ${dit(v)}.`, mes: g.motiu }; return; }
     S.err["ver" + g.id] = (S.err["ver" + g.id] || 0) + 1;
     S.toques[g.id] = (S.toques[g.id] || 0) + 1;
     if (S.err["ver" + g.id] === 1) {
       const nv = valoradesDe(g), nw = g.id === "g2" ? Object.values(S.w2).filter((x) => x && x !== "no").length : Object.entries(S.marca).filter(([k, m]) => k.startsWith(g.id) && m.k === "w" && m.nota !== "cap W").length;
       const vist = g.id === "g2" ? [`${nv} ${nv === 1 ? "opinió" : "opinions"}`, `${nw} de les 6W a l'entradeta`] : [S.eines3.has("v") && `${nv} ${nv === 1 ? "opinió" : "opinions"}`, S.eines3.has("w") && `${nw} de les 6W a l'entradeta`].filter(Boolean);
-      S.verMsg[g.id] = { pista: true, text: g.id === "g3" ? "Pista: mira en quin paràgraf arriben les dades bàsiques. Una notícia que va a impressió comença pel més important." : `Pista: ${vist.length ? `has trobat ${llista(vist)}. ` : ""}Una notícia que va a impressió no opina, respon les 6W al principi i comença pel més important.` };
-    } else { S.ver[g.id] = bo; S.ajuda[g.id] = (S.ajuda[g.id] || 0) + 1; S.verMsg[g.id] = { text: `Amb ajuda: segons les regles de la notícia, ${dit(bo)}. ${g.motiu}` }; }
+      S.verMsg[g.id] = g.id === "g3" ? { pista: true, text: "Pista: mira en quin paràgraf arriben les dades bàsiques.", mes: "Una notícia que va a impressió comença pel més important." }
+        : { pista: true, text: `Pista: ${vist.length ? `has trobat ${llista(vist)}.` : "mira què has trobat amb cada eina."}`, mes: "Una notícia que va a impressió no opina, respon les 6W al principi i comença pel més important." };
+    } else { S.ver[g.id] = bo; S.ajuda[g.id] = (S.ajuda[g.id] || 0) + 1; S.verMsg[g.id] = { text: `Amb ajuda: segons les regles de la notícia, ${dit(bo)}.`, mes: g.motiu }; }
   }
   function mou(k, d) {
     const g = M.GALERADES[2], o = paragrafs(g).map((p) => p.i), j = k + d;
@@ -2339,14 +2420,17 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   // «Literal» i «No opina» no es donen per bons mentre el titular no digui el fet: una paraula a l'atzar no opina, però tampoc informa
   const espera = (t, k) => t.n && t[k] && !t.informa && (k === "literal" || k === "noOpina");
   const trets = (t) => M.TRETS.map(([k, nom]) => `<div class="${!t.n || espera(t, k) ? "" : t[k] ? "ple" : "falla"}"><b>${nom}</b>${espera(t, k) ? "primer, que digui el fet" : t.n && !t[k] ? PER_QUE_NO[k](t) : TRET_DESC[k](t)}</div>`).join("");
-  const DIU_W = { que: "què passa", qui: "qui ho fa o ho decideix", quan: "quan passa", on: "on passa", com: "com es fa", perque: "per què es fa" };
+  const DIU_W = { que: "què passa", qui: "qui ho fa", quan: "quan passa", on: "on passa", com: "com es fa", perque: "per què es fa" };
   const falten6 = (w) => { const f = M.W6.filter(([k]) => !w.includes(k)).map(([k]) => DIU_W[k]); return f.length ? `La llista no hi troba ${llista(f)}.` : "L'entradeta respon les 6W."; };
   const fraseText = (txt) => (M.etiquetesTeletip(txt).length ? `Hi ha etiquetes del teletip («${M.etiquetesTeletip(txt)[0]}»): escriu-la amb paraules teves.` : M.negaFet(txt) ? "Nega el fet: el teletip diu que obrirà." : M.frases(txt) > 1 ? "L'entradeta és una sola frase: la resta va al cos." : !M.lligada(txt) ? "És una llista de dades: lliga-les en una frase (el, la, de, a, amb…)." : "");
   const escText = (txt) => { const e = M.escriptura(txt); return e ? "Revisa-ho: " + e + "." : ""; };
   const xifText = (txt) => { const x = M.xifresNoves(txt); return x.length ? `${x.map((y) => "«" + y + "»").join(", ")}: ${x.length === 1 ? "no surt" : "no surten"} al teletip. Una notícia no s'inventa dades; si és la mateixa dada dita d'una altra manera, escriu-la com al teletip.` : ""; };
   const motText = (camp) => { const m = M.motiuPendent(camp, S.nota[camp], S.conf); return m.length ? M.motiuText(m) + " Compara'l amb el teletip." : ""; };
   const dadesE = () => [xifText(S.nota.entradeta), motText("entradeta")].filter(Boolean).join(" ");
-  const escT = () => [motText("titular"), escText(S.nota.titular)].filter(Boolean).join(" ");
+  const fontText = (txt) => { const f = M.fontsSenseNom(txt); return f.length ? `${f.map((x) => "«" + M.original(txt, x) + "»").join(", ")}: no diu qui ho diu. Digues la font amb nom.` : ""; };
+  const llargText = (txt) => (M.paraules(txt) > M.MAX_TITULAR ? `Més de ${M.MAX_TITULAR} paraules: deixa-hi el fet i passa la resta a l'entradeta.` : M.copiaTeletip(txt) ? "Copia una frase sencera del teletip: escriu-lo amb paraules teves." : "");
+  const escT = () => [llargText(S.nota.titular), fontText(S.nota.titular), motText("titular"), escText(S.nota.titular)].filter(Boolean).join(" ");
+  const valoE = () => [valoText(S.nota.entradeta), fontText(S.nota.entradeta)].filter(Boolean).join(" ");
   const valoText = (txt) => { const v = M.valoracions(txt); return v.length ? "Opinions: " + v.map((x) => (x === "!" ? "el signe d'exclamació" : "«" + M.original(txt, x) + "»")).join(", ") + ". Qui llegeix s'ha de fer el seu judici." + (M.citaSenseNom(txt) ? " " + M.CITA_SENSE_NOM : "") : ""; };
   const paraulesT = (t) => (t.n ? `${t.n} ${t.n === 1 ? "paraula" : "paraules"}` : "escriu-lo");
   const camp = (id, nom, attrs) => `<label class="camp"><span class="vh">${nom}</span><textarea id="n-${id}" ${attrs}>${esc(S.nota[id])}</textarea></label>`;
@@ -2359,7 +2443,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     if (S.p2i === 0) pas = `<div class="et"><span>Pas 1 · L'${glos("entradeta", "entradeta")}</span></div><p class="consigna">La primera frase: ha de respondre les ${glos("6w", "6W")} amb les dades del teletip.</p>
       <details class="bastida" open><summary>Ajuda per començar</summary><div class="xs"><span>Qui</span><span>farà què</span><span>on</span><span>quan</span><span>com</span><span>per què</span></div></details>
       ${camp("entradeta", "Entradeta", 'rows="4" placeholder="Escriu aquí l\'entradeta…"')}<div class="w-xips" id="w-xips">${M.W6.map(([k, nom]) => `<span class="wx${w.includes(k) ? " ple" : ""}">${nom}</span>`).join("")}</div>
-      <p class="petit">Al teletip, amb el fons més clar, les dades que ja hi són. La llista no ho reconeix tot: comprova-ho tu.</p><p class="petit" id="w-falta">${falten6(w)}</p><p class="valo" id="valo">${esc(valoText(n.entradeta))}</p><p class="valo" id="xif">${esc(dadesE())}</p><p class="valo" id="fr">${esc(fraseText(n.entradeta))}</p><p class="valo" id="esc-e">${esc(escText(n.entradeta))}</p>${nav("", "Ara el titular")}`;
+      <p class="petit">Al teletip, amb el fons més clar, les dades que ja hi són. La llista no ho reconeix tot: comprova-ho tu.</p><p class="petit" id="w-falta">${falten6(w)}</p><p class="valo" id="valo">${esc(valoE())}</p><p class="valo" id="xif">${esc(dadesE())}</p><p class="valo" id="fr">${esc(fraseText(n.entradeta))}</p><p class="valo" id="esc-e">${esc(escText(n.entradeta))}</p>${nav("", "Ara el titular")}`;
     else if (S.p2i === 1) pas = `<div class="et"><span>Pas 2 · El ${glos("titular", "titular")}</span> <span class="compta" id="c-tit">${paraulesT(t)}</span></div><p class="consigna">Una frase que digui el fet. Ha de tenir els quatre trets.</p>
       ${camp("titular", "Titular", 'rows="1" class="una-linia" autocomplete="off" spellcheck="true"')}<div class="trets" id="t-trets" aria-live="polite">${trets(t)}</div><p class="valo" id="esc-t">${esc(escT())}</p>
       ${ref("L'entradeta", n.entradeta)}${nav("Torna a l'entradeta", "Ara el subtítol")}`;
@@ -2382,13 +2466,30 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   // el que la llista no troba, amb les paraules del teletip al costat: qui escriu confirma si ho diu amb altres paraules
   const confirma = (r) => (!r.ok && r.conf && r.conf.length ? `<div class="conf">${r.conf.map((c) => `<div><span>${c.nom}, al teletip: «${esc(c.dada)}»</span><button type="button" class="b mini" data-conf="${c.k}">${c.k === "t" || c.k === "m:t" ? "El titular ja ho diu" : c.k === "m:s" ? "El subtítol ja ho diu" : "L'entradeta ja ho diu"}</button></div>`).join("")}</div>` : "");
   const nomesConf = (rs) => rs.some((r) => !r.ok) && rs.every((r) => r.ok || (r.conf && r.conf.length));
+  // Què veuen les llistes i què no: l'alumnat també ho ha de saber (no només el panell del docent)
+  const LLISTES = `<details class="llistes"><summary>Què veuen les llistes i què no</summary><ul>
+    <li><b>Veuen</b> les 6W dites amb les paraules del teletip, una llista d'opinions, «tothom diu», dades que no són al teletip i algunes faltes.</li>
+    <li><b>No veuen</b> les opinions dites d'una altra manera, si s'entén, si està ben lligada ni totes les faltes.</li>
+    <li>Per això hi ha la teva lectura i, a classe, la del grup o del professorat.</li></ul></details>`;
+  // Quan les llistes no hi troben res, qui escriu la llegeix com ha llegit les galerades i hi marca el que les llistes no
+  // veuen. Només llavors Carme la passa a impressió: el judici final és de qui escriu, no de les llistes.
+  const CAMPS_L = [["titular", "Titular"], ["subtitol", "Subtítol"], ["entradeta", "Entradeta"]];
+  function segonaLectura() {
+    const L = S.lect || (S.lect = { m: {} }), n = Object.keys(L.m).length;
+    const text = ([k, nom]) => (S.nota[k].trim() ? `<div class="et">${nom}</div><p class="l2" data-revisa-exclou>${S.nota[k].split(/(\s+)/).map((w, i) => (/[\p{L}\p{N}]/u.test(w) ? `<span role="button" tabindex="0" class="tros toc${L.m[k + "-" + i] ? " marcat" : ""}" data-l2="${k}-${i}" aria-pressed="${!!L.m[k + "-" + i]}">${esc(w)}</span>` : esc(w))).join("")}</p>` : "");
+    return `<div class="retorn-cap lectura" role="status" aria-live="polite"><div class="et">Les llistes no hi troben res: ara, la teva lectura</div>
+      <p>Llegeix-la com les galerades i toca les paraules:</p><ul><li>que diuen el que en penses, com «per desgràcia»;</li><li>que no diuen qui ho diu, com «tothom diu».</li></ul>
+      <div class="l2-text">${CAMPS_L.map(text).join("")}</div>
+      <div class="row">${n ? `<button type="button" class="b clar" id="l2-arregla">Arregla-les</button><span class="petit">N'has marcat ${n}.</span>` : `<button type="button" class="b clar" id="l2-res">No n'hi ha cap</button>`}</div>${LLISTES}</div>`;
+  }
   function retornCap() {
     const bona = S.retorn.every((r) => r.ok), pregunta = nomesConf(S.retorn);
-    return `<div class="retorn-cap" role="status" aria-live="polite"><div class="et">${bona ? `Res a marcar segons les llistes: ${CAP} la passa a impressió` : pregunta ? `${CAP} et demana que ho comprovis` : `${CAP} te la torna`}</div><ul>${S.retorn.map((r) => `<li class="${r.ok ? "ok" : r.conf && r.conf.length ? "no mira" : "no"}">${esc(r.text)}${confirma(r)}${r.ok || r.k === "ordre" || r.k === "revisio" ? "" : ` <button type="button" class="b mini" data-arregla="${pasDe(r.k)}">${ARREGLA[pasDe(r.k)]}</button>`}</li>`).join("")}</ul>
-      ${bona ? `<p class="sota">Abans, rellegeix-la: les llistes no ho troben tot. La coherència, la cohesió, algunes opinions i moltes faltes no les veu cap llista: les has revisat tu, i a classe també les pot revisar una companya o un company, o el docent.</p><div class="row"><button type="button" class="b clar" data-cap="3" data-meva="1">Ara, la publicació</button></div>` : `<p class="sota">${pregunta ? "Compara-ho amb el teletip. Si ja ho dius, confirma-ho; si no, arregla-ho." : "Arregla el que hi marca i torna-la a enviar."}</p><div class="row"><button type="button" class="b" id="torna">Torna-hi</button></div>`}</div>`;
+    if (bona && !(S.lect && S.lect.fet)) return segonaLectura();
+    return `<div class="retorn-cap" role="status" aria-live="polite"><div class="et">${bona ? `Les llistes i la teva lectura no hi troben res: ${CAP} la passa a impressió` : pregunta ? `${CAP} et demana que ho comprovis` : `${CAP} te la torna`}</div><ul>${S.retorn.map((r) => `<li class="${r.ok ? "ok" : r.conf && r.conf.length ? "no mira" : "no"}">${esc(r.text)}${confirma(r)}${r.ok || r.k === "ordre" || r.k === "revisio" ? "" : ` <button type="button" class="b mini" data-arregla="${pasDe(r.k)}">${ARREGLA[pasDe(r.k)]}</button>`}</li>`).join("")}</ul>
+      ${bona ? `<p class="sota">A classe, la pot llegir també algú del grup o el professorat.</p><div class="row"><button type="button" class="b clar" data-cap="3" data-meva="1">Ara, la publicació</button></div>` : `<p class="sota">${pregunta ? "Compara-ho amb el teletip. Si ja ho dius, confirma-ho; si no, arregla-ho." : "Arregla el que hi marca i torna-la a enviar."}</p><div class="row"><button type="button" class="b" id="torna">Torna-hi</button></div>`}${LLISTES}</div>`;
   }
   const escriuNota = () => (S.p2i === 1 ? "Escriu-lo per passar al pas següent." : "Escriu-la per passar al pas següent.");
-  const notaSub = () => { const n = S.nota; if (!n.subtitol.trim()) return ""; if (M.repeteix(n.titular, n.subtitol) > 0.5) return "Repeteix el titular: hi ha d'afegir un detall nou."; if (M.xifresNoves(n.subtitol).length) return xifText(n.subtitol); if (motText("subtitol")) return motText("subtitol"); const v = valoText(n.subtitol); if (v) return v; return M.afegeixDada(n.titular, n.subtitol) ? "Hi afegeixes una dada del teletip que el titular no diu." : "Encara no hi ha cap dada del teletip que el titular no digui."; };
+  const notaSub = () => { const n = S.nota; if (!n.subtitol.trim()) return ""; if (M.repeteix(n.titular, n.subtitol) > 0.5) return "Repeteix el titular: hi ha d'afegir un detall nou."; if (M.xifresNoves(n.subtitol).length) return xifText(n.subtitol); if (motText("subtitol")) return motText("subtitol"); const v = valoText(n.subtitol); if (v) return v; if (fontText(n.subtitol)) return fontText(n.subtitol); return M.afegeixDada(n.titular, n.subtitol) ? "Hi afegeixes una dada del teletip que el titular no diu." : "Encara no hi ha cap dada del teletip que el titular no digui."; };
   const buit2 = () => (S.p2i === 0 && !S.nota.entradeta.trim()) || (S.p2i === 1 && !S.nota.titular.trim());
   function previ() {
     const n = S.nota;
@@ -2404,7 +2505,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     posa("#t-trets", (el) => (el.innerHTML = trets(t)));
     $$("#w-xips .wx").forEach((el, i) => el.classList.toggle("ple", w.includes(M.W6[i][0])));
     posa("#w-falta", (el) => (el.textContent = falten6(w)));
-    posa("#valo", (el) => (el.textContent = valoText(n.entradeta)));
+    posa("#valo", (el) => (el.textContent = valoE()));
     posa("#xif", (el) => (el.textContent = dadesE()));
     posa("#fr", (el) => (el.textContent = fraseText(n.entradeta)));
     posa("#esc-e", (el) => (el.textContent = escText(n.entradeta)));
@@ -2424,12 +2525,13 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   // al paper i al web, què hi ha afegit la pàgina: [clau, text, hi és, per què]
   const OPCIONS = {
     paper: ["Què hi ha afegit la portada a la notícia escrita?", [["foto", "La fotografia", true, "l'espai de la fotografia"], ["cap", "La capçalera (el nom del diari) i la data", true, "el nom del diari, la data i el número"], ["cols", "Les columnes", true, "el cos, en dues columnes"], ["opi", "Una opinió de la redacció", false, "la notícia és la mateixa: la pàgina no hi afegeix cap opinió"]]],
-    web: ["Què té el diari digital que el paper no té?", [["hora", "L'hora de publicació", true, "el web diu a quina hora s'ha publicat"], ["act", "L'hora d'actualització", true, "una notícia al web es pot corregir, i ho diu"], ["sec", "La secció a la capçalera", true, "Local, Esports, Cultura: per navegar"], ["cols", "Les columnes", false, "al web, el text va en una sola columna, per llegir-lo també al mòbil"]]],
+    web: ["Què té el diari digital que el paper no té?", [["hora", "L'hora de publicació", true, "el web diu a quina hora s'ha publicat"], ["act", "L'hora d'actualització", true, "una notícia al web es pot corregir, i ho diu"], ["sec", "Les seccions", true, "Local, Esports, Cultura: per navegar"], ["cols", "Les columnes", false, "al web, el text va en una sola columna, per llegir-lo també al mòbil"]]],
   };
   // [compleix, text, neutra]: amb un guió massa curt, les altres condicions no es donen per bones
   const condicions = (r, f = M.fetGuardat(notaPublicada().entradeta, S.guio || "")) => {
-    const v = M.valoracions(S.guio || ""), fet = !f.curt && !f.falten.length && !f.poc && !v.length, n = f.curt;
-    const per = v.length && !f.curt && !f.falten.length && !f.poc ? `, sense opinar: ${v.map((x) => (x === "!" ? "el signe d'exclamació" : "«" + esc(M.original(S.guio, x)) + "»")).join(", ")}` : f.falten.length ? `: hi falta «${esc(f.falten.join("», «"))}»` : f.curt ? `: com a mínim ${M.MIN_GUIO} paraules` : f.poc ? ": hi ha poques paraules de l'entradeta" : "";
+    const v = M.valoracions(S.guio || ""), noves = M.xifresNoves(S.guio || ""), fet = !f.curt && !f.falten.length && !f.poc && !v.length && !noves.length, n = f.curt;
+    const per = f.falten.length ? `: hi falta «${esc(f.falten.join("», «"))}»` : f.curt ? `: com a mínim ${M.MIN_GUIO} paraules` : f.poc ? ": hi ha poques paraules de l'entradeta"
+      : noves.length ? `, amb les dades del teletip: ${noves.map((x) => "«" + esc(x) + "»").join(", ")} no hi ${noves.length === 1 ? "surt" : "surten"}` : v.length ? `, sense opinar: ${v.map((x) => (x === "!" ? "el signe d'exclamació" : "«" + esc(M.original(S.guio, x)) + "»")).join(", ")}` : "";
     return [[fet, `Diu el fet de l'entradeta${per}`],
       [!n && !r.xifres.length, r.xifres.length && !n ? `Encara en xifres: ${r.xifres.map((x) => esc(x)).join(", ")}. A la ràdio, en lletres (i les quantitats, arrodonides)` : "Les xifres, en lletres (i les quantitats, arrodonides)", n],
       [!n && !r.llargues.length, `Cada frase, una idea (${M.MAX_FRASE_RADIO} paraules o menys)${r.llargues.length ? `: n'hi ha ${r.llargues.length} de més ${r.llargues.length === 1 ? "llarga" : "llargues"} (${r.llargues.map((f) => "«" + esc(f.trim().split(/\s+/).slice(0, 4).join(" ")) + "…»").join(", ")})` : ""}`, n],
@@ -2496,7 +2598,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   const radioAv = (r) => condicions(r).map(([ok, t, neutra]) => `<li${ok ? ' class="fet"' : neutra ? ' class="neutre"' : ""}>${t}</li>`).join("") + (condicions(r).every(([ok]) => ok) ? `<li class="fet llest">El guió està llest per anar a antena.</li>` : "");
 
   // ---------- capítol 4: la xarxa ----------
-  const PISTA_Q = { qui: "Qui publica no sempre és qui ho diu. Mira el nom del compte i si el text diu de qui són les paraules. Si no ho diu enlloc, toca «No hi és».", quan: "Busca una data o un moment. Si no n'hi ha, toca «No hi és».", font: "D'on surt la dada? Un document, una persona amb nom… Qui la publica també pot ser la font: mira el nom del compte. Si no ho diu enlloc, toca «No hi és»." };
+  const PISTA_Q = { qui: "Qui publica no sempre és qui ho diu. Mira el nom del compte i el text. Si no ho diu enlloc, toca «No hi és».", quan: "Busca una data o un moment. Si no n'hi ha, toca «No hi és».", font: "D'on surt la dada: un document, una persona amb nom, el compte que la publica? Si no ho diu enlloc, toca «No hi és»." };
   const PISTA_CL = { noticia: "Diu qui ho diu, què ha passat i quan, i d'on surt?", opinio: "Diu què ha passat o què en pensa algú?", rumor: "Diu d'on surt? Algú amb nom ho afirma?" };
   const ART = { noticia: "una notícia", opinio: "una opinió", rumor: "un rumor" };
   // 0: les tres preguntes; 1: què és; 2: la compartiries; 3: feta
@@ -2510,7 +2612,8 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   const enllaca = (h) => h.replace("contrastant-lo", glos("contrastar", "contrastant-lo")).replace(/\bla font\b/, "la " + glos("font", "font")).replace(/\bun rumor\b/, "un " + glos("rumor", "rumor")).replace(/\buna opinió\b/, "una " + glos("opinio", "opinió"));
   function post(p, i) {
     const ara = i === S.x.i && !S.fi, ph = ara ? fase4() : 3, r = S.x.ret && S.x.ret.i === i ? S.x.ret : null, cl = S.x.cl[i];
-    const text = ph === 0 ? M.trossos(p.marcat).map((x, j) => (/[\p{L}\p{N}]/u.test(x.t) ? `<span role="button" tabindex="0" class="tros toc${S.x.resp[i + "-" + x.k + j] ? " marcat verd" : ""}" data-xt="${j}">${esc(x.t)}</span>` : esc(x.t))).join("") : esc(p.text);
+    const mots = (x, j) => x.t.split(/(\s+)/).map((w, k) => (/[\p{L}\p{N}]/u.test(w) ? `<span role="button" tabindex="0" class="tros toc" data-xt="${j}" data-mot="${k}">${esc(w)}</span>` : esc(w))).join("");
+    const text = ph === 0 ? M.trossos(p.marcat).map((x, j) => (S.x.resp[i + "-" + x.k + j] ? `<span class="tros marcat verd">${esc(x.t)}</span>` : mots(x, j))).join("") : esc(p.text);
     return `<article class="post${ara ? " ara" : ""}"><div class="p-cap"><span class="av" aria-hidden="true"></span>${ph === 0 ? `<span role="button" tabindex="0" class="tros toc nom${S.x.resp[i + "-nom"] ? " marcat verd" : ""}" data-xt="nom">${esc(p.nom)}</span>` : `<b>${esc(p.nom)}</b>`}<span class="qui">${esc(p.qui)}${p.perfil ? " · " + esc(p.perfil) : ""}</span></div><p data-revisa-exclou>${text}</p>
       ${r ? `<div class="retorn-in${r.pista ? " pista" : ""}" role="status">${enllaca(r.html)}</div>` : ""}
       ${ph === 1 || cl ? `<div class="row" role="group" aria-label="Què és?">${M.CLASSES.map(([k, nom]) => `<button type="button" class="xip${cl === k ? " triat" + (S.x.ajut["cl" + i] ? " ajut" : "") : ""}" data-cl="${k}" aria-pressed="${cl === k}"${ph === 1 ? "" : " disabled"}>${nom}</button>`).join("")}</div>` : ""}
@@ -2525,7 +2628,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     else if (ph === 1) cos = `<h3>Notícia, opinió o rumor?</h3><p>${p.resp ? "Amb les tres respostes, tria-ho amb els botons de sota la publicació." : "Tria-ho a la publicació. Abans, pregunta't qui ho diu, quan passa i d'on surt."}</p>`;
     else if (ph === 2) cos = `<h3>La compartiries?</h3><div class="row"><button type="button" class="b" data-comp="1">Sí</button><button type="button" class="b" data-comp="0">No</button></div>`;
     else cos = `<h3>${tots ? "Les sis, mirades" : "Feta"}</h3>${S.x.compMsg ? `<p class="retorn" role="status">${esc(S.x.compMsg)}</p>` : ""}
-      ${tots ? `<p><b>Una notícia diu qui, què, quan i d'on surt. Una opinió diu què en pensa algú. Un rumor no diu d'on surt.</b></p><div class="row"><button type="button" class="b pri" id="tanca-ed">Tanca l'edició</button></div>` : `<div class="row"><button type="button" class="b pri" id="x-seg">Següent publicació</button></div>`}`;
+      ${tots ? `<ul class="regla"><li><b>Notícia:</b> diu qui, què, quan i d'on surt.</li><li><b>Opinió:</b> diu què en pensa algú.</li><li><b>Rumor:</b> no diu d'on surt. Que molts el comparteixin no el fa cert.</li></ul><div class="row"><button type="button" class="b pri" id="tanca-ed">Tanca l'edició</button></div>` : `<div class="row"><button type="button" class="b pri" id="x-seg">Següent publicació</button></div>`}`;
     return `<div class="xarxa"><div class="mobil" aria-label="Canal de la xarxa social"><div class="m-cap">Inici · Montfred</div>${M.PUBLICACIONS.slice(0, i + 1).map(post).reverse().join("")}</div>
       <aside class="guia abans"><div class="de">Publicació ${i + 1} de ${M.PUBLICACIONS.length}</div>${i === 0 && ph === 0 ? `<p class="petit">Ara ets a casa, amb el mòbil: la notícia de Montfred ja corre per la xarxa. Abans de compartir, mira què és cada publicació.</p>` : ""}${cos}<p class="petit">Publicacions i comptes inventats per a l'activitat.</p></aside></div>`;
   }
@@ -2563,7 +2666,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     const taula = S.ver.g3 ? `${S.pred ? `Havies predit la galerada ${S.pred}${S.perque !== null ? `, perquè «${PERQUE[S.perque].toLowerCase()}»` : ""}${S.pred === 1 && S.perque > 0 ? ` (el motiu, no: ${MOTIU_NO[S.perque]})` : "."} ` : ""}Hi va la 1, perquè informa: les 6W a l'entradeta i cap opinió. ${comHoHasFet()}` : "No has fet la taula del cap.";
     const radioOk = r && condicions(r).every(([ok]) => ok);
     return [...(S.nom.trim() ? [["Periodista en pràctiques", S.nom.trim()]] : []), ["La portada", taula],
-      ["La teva notícia", S.enviat && n.titular.trim() ? `«${n.titular.trim()}». ${M.titularOk(t) ? "Segons les llistes, el titular té els quatre trets: informa, és literal, té verb i no opina." + (S.conf.includes("t") ? " Que diu el fet, ho has confirmat tu amb el teletip." : "") : "Segons les llistes, al titular li falta algun dels quatre trets."} La llista troba ${M.sisW(n.entradeta).length} de les 6W a l'entradeta${meves ? `, i ${meves === 1 ? "una l'has confirmada" : meves + " les has confirmades"} tu amb el teletip` : ""}.${motiu ? " El motiu, l'has confirmat tu amb el teletip." : ""}${S.tornades ? ` ${CAP} te l'ha tornada ${S.tornades === 1 ? "una vegada" : S.tornades + " vegades"} abans de passar-la a impressió.` : ` ${CAP} l'ha passada a impressió a la primera.`}` : "No l'has passada a impressió."],
+      ["La teva notícia", S.enviat && n.titular.trim() ? `«${n.titular.trim()}». ${M.titularOk(t) ? "Segons les llistes, el titular té els quatre trets: informa, és literal, té verb i no opina." + (S.conf.includes("t") ? " Que diu el fet, ho has confirmat tu amb el teletip." : "") : "Segons les llistes, al titular li falta algun dels quatre trets."} La llista troba ${M.sisW(n.entradeta).length} de les 6W a l'entradeta${meves ? `, i ${meves === 1 ? "una l'has confirmada" : meves + " les has confirmades"} tu amb el teletip` : ""}.${motiu ? " El motiu, l'has confirmat tu amb el teletip." : ""}${S.tornades ? ` ${CAP} te l'ha tornada ${S.tornades === 1 ? "una vegada" : S.tornades + " vegades"} abans de passar-la a impressió.` : ` ${CAP} l'ha passada a impressió a la primera.`}${S.l2n ? ` A la teva lectura hi has trobat ${S.l2n} ${S.l2n === 1 ? "paraula" : "paraules"} que les llistes no veien.` : ""}` : "No l'has passada a impressió."],
       ["La publicació", `${["paper", "web"].map((k) => `${k === "paper" ? "Paper" : "Web"}: ${!S.comprovat[k] ? "no l'has comprovat" : S.intents3[k] > 1 && !bona3(k) ? "al segon intent, amb la solució" : S.intents3[k] > 1 ? "bé al segon intent" : "bé a la primera"}`).join(". ")}. Ràdio: ` + (r ? `guió de ${M.mmss(r.segons)} (estimat)${S.llegit != null ? `; llegit en veu alta, ${M.mmss(S.llegit)}${M.massaRapid(S.llegit, S.guio) ? " (massa ràpid per ser una lectura sencera)" : ""}` : ""}. ${radioOk ? "Compleix les quatre condicions." : `No compleix: ${condicions(r).filter(([ok]) => !ok).map(([, x]) => x.split(":")[0].toLowerCase()).join("; ")}.`}` : "no hi has entrat.")],
       ["A la xarxa", `Has mirat ${mirades} de ${M.PUBLICACIONS.length} publicacions (${primera()} ${primera() === 1 ? "classificada" : "classificades"} a la primera${ajudaQ() ? `; ${ajudaQ()} ${ajudaQ() === 1 ? "pregunta" : "preguntes"} amb ajuda` : ""}) i n'hauries compartit ${comp}${compTipus()}. Abans de compartir: qui ho diu, quan passa i d'on surt la dada.`]].concat(S.valora || S.millora.trim() ? [[MATERIAL, `T'ha ajudat a escriure millor una notícia: ${S.valora ? S.valora.toLowerCase() : "sense resposta"}.${S.millora.trim() ? " Hi canviaria: " + S.millora.trim() : ""}`]] : []);
   }
@@ -2575,7 +2678,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
         <div class="row" role="group" aria-labelledby="valora-p">${VALORA.map((v) => `<button type="button" class="b${S.valora === v ? " fosc" : ""}" data-valora="${v}" aria-pressed="${S.valora === v}">${v}</button>`).join("")}</div>
         <label for="millora">Què hi canviaries? No hi posis noms d'altres persones.</label>
         <textarea id="millora" rows="3" maxlength="1000">${esc(S.millora)}</textarea>
-        <p class="petit">Si vols. No compta per a la nota: va amb el resum que copies o imprimeixes per al docent.</p></div>
+        <p class="petit">Si vols. No compta per a la nota: va amb el resum que copies o imprimeixes per al professorat.</p></div>
       <div class="row"><button type="button" class="b" id="copia">Copia el resum</button><button type="button" class="b" id="imprimeix">Imprimeix</button><button type="button" class="b" id="de-nou">Torna a començar</button><span class="petit" id="copiat" role="status"></span></div></div>`;
   }
   function copiaText(text, el, okMsg) {
@@ -2596,7 +2699,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   }
   function modeCom() {
     $("#com-envia").textContent = COM ? "Envia el comentari" : "Copia el comentari";
-    $("#com-nota").textContent = COM ? "Es desa amb el teu nom als comentaris d'aquest material." : "Es copia amb la pantalla on ets, per donar-lo al docent.";
+    $("#com-nota").textContent = COM ? "Es desa amb el teu nom als comentaris d'aquest material." : "Es copia amb la pantalla on ets, per donar-lo al professorat.";
   }
   async function comenta() {
     const t = $("#com-text"), est = $("#com-estat"), txt = t.value.trim();
@@ -2629,6 +2732,10 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     $("#cap").dataset.cap = S.cap;
     $$(".una-linia").forEach(alcada);
     if ($("#comenta") && $("#comenta").open) $("#com-on").textContent = onEs();
+    // al mòbil, el panell de la guia es pot plegar (en queda el títol): així no tapa la galerada (CSS: només a pantalla estreta)
+    const gu = $(".guia"), de = gu && $(".de", gu);
+    if (de) { de.insertAdjacentHTML("beforeend", `<button type="button" class="b mini guia-plega" id="guia-plega" aria-expanded="${!S.guiaPlega}">${S.guiaPlega ? "Mostra" : "Amaga"}</button>`); gu.classList.toggle("plegada", S.guiaPlega); }
+    vigila();
     // la definició d'una paraula de l'ofici s'obre cap a la dreta; si no hi cap, es desplaça cap a l'esquerra
     const gp = $(".glos-pop");
     if (gp) { const r = gp.getBoundingClientRect(), fora = r.right - (document.documentElement.clientWidth - 8); if (fora > 0) gp.style.left = -Math.min(fora, r.left - 8) + "px"; }
@@ -2647,7 +2754,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   const enfoca = (sel) => { const el = $(sel); if (el) el.focus(); return !!el; };
   function navega(nav) {
     const [tipus, v] = nav.split(":");
-    S.ret = null; S.wObert = null; S.msg = ""; S.glos = null;
+    S.ret = null; S.wObert = null; S.msg = ""; S.glos = null; S.guiaPlega = false;
     if (tipus === "f1") { S.f1 = v; S.max1 = Math.max(S.max1, ORDRE_F1.indexOf(v)); if (v === "model") S.m = 0; }
     else if (tipus === "p2") S.p2i = +v;
     else if (tipus === "mitja") S.mitja = v;
@@ -2675,17 +2782,18 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     if (b.id === "intro-igualment") { INTRO().igualment(); pinta(); enfoca(S.nom.trim() ? "#entra-1" : "#nom"); return; }
     if (b.id === "entra-intro") { demanaIntro(); return; }
     if (b.id === "entra-2") { S.entra = 2; pinta(); enfoca(".intro") || $("#cap").focus(); window.scrollTo(0, 0); return; }
+    if (b.id === "guia-plega") { S.guiaPlega = !S.guiaPlega; pinta(); enfoca("#guia-plega"); return; }
     if (b.id === "glos-tot") { S.glosTot = !S.glosTot; pinta(); enfoca("#glos-tot"); return; }
     if (d.escolta) { escolta(d.escolta); return; }
     if (d.cap) { if (d.meva) S.enviat = true; S.cap = +d.cap; S.ret = null; S.wObert = null; S.msg = ""; pinta(); $("#cap").focus(); window.scrollTo(0, 0); return; }
     if (d.nav) { navega(d.nav); return; }
     // capítol 1
-    if (d.sencera) { S.sencera[d.sencera] = !S.sencera[d.sencera]; if (S.sencera[d.sencera]) S.llegides[d.sencera] = true; pinta(); enfoca(`[data-sencera="${d.sencera}"]`); return; }
+    if (d.sencera) { const id = d.sencera; S.sencera[id] = !S.sencera[id]; S.obertaDes[id] = S.sencera[id] ? Date.now() : 0; S.finalVist[id] = false; pinta(); enfoca(`[data-sencera="${id}"]`); vigila(); return; }
     if (d.pred) { S.pred = +d.pred; pinta(); enfoca(S.perque === null ? "#perque" : `[data-pred="${d.pred}"]`); return; }
     if (d.perque) { S.perque = +d.perque; pinta(); enfoca("[data-nav='f1:model']"); return; }
     if (d.m) { S.m = Math.max(0, Math.min(MODEL.length - 1, S.m + +d.m)); pinta(); enfoca(".guia h3");
       mostra(S.m === 1 ? $$(".galerada .nota").find((n) => /cita/.test(n.textContent)) : S.m === 3 ? $$(".galerada .num").pop() : null); return; }
-    if (d.t) { tocaTros(d.t); pinta(); (S.wObert ? enfoca(".tria-w button") : enfoca(`[data-t="${d.t}"]`)) || enfoca(".guia h3"); mostra(S.wObert ? ".tria-w" : ".galerada .retorn-in"); veredicteObert(obert3); return; }
+    if (d.t) { tocaTros(d.t, d.mot); pinta(); (S.wObert ? enfoca(".tria-w button") : enfoca(`[data-t="${d.t}"][data-mot="${d.mot}"]`) || enfoca(`[data-t="${d.t}"]`)) || enfoca(".guia h3"); mostra(S.wObert ? ".tria-w" : ".galerada .retorn-in"); veredicteObert(obert3); return; }
     if (d.w) { const id = S.wObert.id; triaW(d.w); pinta(); enfoca(`[data-t="${id}"]`); mostra(".galerada .retorn-in"); veredicteObert(obert3); return; }
     if (b.id === "acaba-v") { acabaV(); pinta(); enfoca(S.p2 === "w" ? ".guia h3" : "#acaba-v"); return; }
     if (b.id === "no-hi-es") { noHiEs(); pinta(); enfoca(S.p2 === "w" ? "#no-hi-es" : ".guia h3"); return; }
@@ -2696,7 +2804,10 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     if (d.ver) { veredicte(d.ver); pinta(); enfoca(".guia .fi button") || enfoca(`[data-ver="${d.ver}"]`); return; }
     // capítol 2
     if (d.cos) { const c = S.nota.cos, k = +d.cos, j = k + +d.d; [c[k], c[j]] = [c[j], c[k]]; S.retorn = null; pinta(); enfoca(`[data-cos="${j}"][data-d="${d.d}"]`) || enfoca(`[data-cos="${j}"]`); return; }
-    if (b.id === "envia" || d.conf) { if (d.conf) S.conf = [...new Set([...S.conf, d.conf])]; S.retorn = M.retornCap(S.nota, S.conf); if (S.revisa.length < REVISA.length) S.retorn.push({ k: "revisio", ok: false, text: "Abans de passar-la a impressió, rellegeix-la i marca les cinc comprovacions de sobre el botó: la llista no veu la coherència, la cohesió, totes les faltes ni totes les opinions." }); if (!d.conf && S.retorn.some((r) => !r.ok) && !nomesConf(S.retorn)) S.tornades = (S.tornades || 0) + 1; pinta(); $(".retorn-cap")?.scrollIntoView({ block: "nearest" }); (d.conf && enfoca(".retorn-cap [data-conf]")) || enfoca("#torna") || enfoca(".retorn-cap [data-cap]"); return; }
+    if (d.l2) { const L = S.lect; if (L.m[d.l2]) delete L.m[d.l2]; else L.m[d.l2] = true; pinta(); enfoca(`[data-l2="${d.l2}"]`); return; }
+    if (b.id === "l2-res") { S.lect.fet = true; pinta(); enfoca(".retorn-cap [data-cap]"); return; }
+    if (b.id === "l2-arregla") { const ks = Object.keys(S.lect.m), primer = CAMPS_L.findIndex(([k]) => ks.some((x) => x.startsWith(k + "-"))); S.l2n += ks.length; S.retorn = null; S.lect = null; navega("p2:" + [1, 2, 0][primer]); return; }
+    if (b.id === "envia" || d.conf) { S.lect = null; if (d.conf) S.conf = [...new Set([...S.conf, d.conf])]; S.retorn = M.retornCap(S.nota, S.conf); if (S.revisa.length < REVISA.length) S.retorn.push({ k: "revisio", ok: false, text: "Abans de passar-la a impressió, rellegeix-la i marca les cinc comprovacions de sobre el botó: la llista no veu la coherència, la cohesió, totes les faltes ni totes les opinions." }); if (!d.conf && S.retorn.some((r) => !r.ok) && !nomesConf(S.retorn)) S.tornades = (S.tornades || 0) + 1; pinta(); $(".retorn-cap")?.scrollIntoView({ block: "nearest" }); (d.conf && enfoca(".retorn-cap [data-conf]")) || enfoca("#torna") || enfoca(".retorn-cap [data-cap]"); return; }
     if (b.dataset.arregla) { S.retorn = null; navega("p2:" + b.dataset.arregla); return; }
     if (b.id === "torna") { const k = ((S.retorn || []).find((r) => !r.ok) || {}).k || ""; S.retorn = null; navega("p2:" + (/^t/.test(k) ? 1 : k === "subtitol" ? 2 : k === "ordre" ? 3 : 0)); return; }
     // capítol 3
@@ -2720,7 +2831,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   document.addEventListener("input", (e) => {
     const id = e.target.id;
     if (e.target.classList.contains("una-linia")) alcada(e.target);
-    if (id.startsWith("n-")) { S.nota[id.slice(2)] = e.target.value; S.retorn = null; S.revisa = []; S.conf = S.conf.filter((k) => !(id === "n-titular" ? ["t", "m:t"].includes(k) : id === "n-subtitol" ? k === "m:s" : id === "n-entradeta" && k.startsWith("e:"))); actualitza2(); }
+    if (id.startsWith("n-")) { S.nota[id.slice(2)] = e.target.value; S.retorn = null; S.lect = null; S.revisa = []; S.conf = S.conf.filter((k) => !(id === "n-titular" ? ["t", "m:t"].includes(k) : id === "n-subtitol" ? k === "m:s" : id === "n-entradeta" && k.startsWith("e:"))); actualitza2(); }
     if (e.target.dataset && e.target.dataset.rv !== undefined) { const i = +e.target.dataset.rv; S.revisa = e.target.checked ? [...new Set([...S.revisa, i])] : S.revisa.filter((x) => x !== i); }
     if (id === "millora") S.millora = e.target.value;
     if (id === "nom") S.nom = e.target.value;
