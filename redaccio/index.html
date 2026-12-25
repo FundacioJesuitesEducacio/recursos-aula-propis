@@ -40,7 +40,7 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 30px;outline:none}
 .entra input{font:18px system-ui,sans-serif;width:100%;max-width:360px;box-sizing:border-box;padding:10px 12px;border:1.5px solid #8a8272;border-radius:6px;background:#fffdf8;color:var(--tinta)}
 .entra .nit{list-style:none;padding:0;margin:6px 0 12px;display:grid;grid-template-columns:max-content 1fr;gap:10px 20px}.entra .nit li{display:contents}
 .entra .nit .h{font:700 15px ui-monospace,Consolas,monospace}.entra .petit{color:#5f5a51}.entra .row{margin-top:14px}
-.entra .carrega{display:flex;align-items:center;gap:12px;margin:18px 0 0;color:#5f5a51;font-size:15px}.entra .carrega.no{display:block}
+.entra .carrega{display:flex;align-items:center;gap:12px;margin:18px 0 0;color:#5f5a51;font-size:15px}.entra .carrega.no{display:block}.entra .carrega.no .b{display:block;margin:10px 0 0}
 .entra .carrega progress{appearance:none;-webkit-appearance:none;width:140px;height:4px;border:0;border-radius:2px;background:#ddd5c4;overflow:hidden}.entra .carrega progress::-webkit-progress-bar{background:#ddd5c4}.entra .carrega progress::-webkit-progress-value{background:#3c3830;transition:width .4s}.entra .carrega progress::-moz-progress-bar{background:#3c3830}
 @media (max-width:600px){.entra{padding:18px;margin:12px auto}.entra .nit{grid-template-columns:1fr;gap:0}.entra .nit li>span:first-child{margin-top:10px}}
 /* galerades */
@@ -436,6 +436,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (motiu && motiu.message) API.error = String(motiu.message).slice(0, 200); API.demanada = null; avisa("intro-progres", { p: 0, disponible: false }); if (d) avisa("intro-acabada");
   }
   const senseMoviment = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // amb «reduir el moviment», no es munta; però qui ho tria la pot veure igualment (Miquel, 25-12-2026)
+  let igualment = false;
+  if (INTEGRAT) API.igualment = () => {
+    if (igualment || API.motiu !== "moviment" || !T) return;
+    igualment = true; API.disponible = null; API.motiu = null;
+    requestAnimationFrame(() => setTimeout(() => { munta().catch(noEsPot); }, 60));
+  };
   if (!INTEGRAT) munta();
   else if (senseMoviment) noEsPot("moviment");
   else if (!T) noEsPot("error");
@@ -463,7 +470,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   botoSalta.addEventListener("click", salta);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && (!acabada || API.demanada)) salta(); });
   // Sense moviment (preferència del sistema) o sense WebGL: es va directament al recurs.
-  if (!T || (senseMoviment && !CONGELAT)) { if (INTEGRAT) return noEsPot(T ? "moviment" : "error"); potTornar = false; acaba(true); return; }
+  if (!T || (senseMoviment && !CONGELAT && !igualment)) { if (INTEGRAT) return noEsPot(T ? "moviment" : "error"); potTornar = false; acaba(true); return; }
   let R;
   try { R = new T.WebGLRenderer({ canvas: llenc, antialias: true, powerPreference: "high-performance" }); } catch (e) { if (INTEGRAT) return noEsPot("3d"); potTornar = false; acaba(true); return; }
 
@@ -2101,7 +2108,8 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
   function carrega() {   // la barra s'actualitza sense tornar a pintar (no es perd el que s'escriu al camp del nom)
     const c = $("#carrega");
     if (!c) return;
-    if (!introPot()) { const m = motiuIntro(); if (m) { c.textContent = m; c.classList.add("no"); } else c.hidden = true; return; }
+    if (!introPot()) { if (!motiuIntro()) c.hidden = true; return; }   // el motiu ja és a la pantalla (entrada())
+    if (!$("#carrega-b")) return;
     $("#carrega-b").value = Math.round(S.introP * 100); $("#carrega-t").textContent = textCarrega();
   }
   let ctxIntro = null;   // el so s'obre amb el clic de l'alumne (el navegador no deixa fer-ho després)
@@ -2117,7 +2125,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
       <label for="nom">Com et dius?</label><input id="nom" autocomplete="off" maxlength="40" value="${esc(S.nom)}">
       <p class="petit">Només surt a la pantalla i al resum final. No es desa.</p>
       <div class="row"><button type="button" class="b pri" id="entra-1"${S.introEspera ? " disabled" : ""}>Entra a la redacció</button>${S.introEspera ? '<button type="button" class="b" id="entra-salta">Salta la introducció</button>' : ""}</div>
-      ${introPot() ? `<p class="carrega" id="carrega"><progress id="carrega-b" max="100" value="${Math.round(S.introP * 100)}" aria-labelledby="carrega-t"></progress><span id="carrega-t" role="status">${textCarrega()}</span></p>` : motiuIntro() ? `<p class="carrega no" id="carrega">${motiuIntro()}</p>` : ""}</section>`;
+      ${introPot() ? `<p class="carrega" id="carrega"><progress id="carrega-b" max="100" value="${Math.round(S.introP * 100)}" aria-labelledby="carrega-t"></progress><span id="carrega-t" role="status">${textCarrega()}</span></p>` : motiuIntro() ? `<p class="carrega no" id="carrega">${motiuIntro()}${INTRO().motiu === "moviment" && INTRO().igualment ? ' <button type="button" class="b" id="intro-igualment">Mira-la igualment</button>' : ""}</p>` : ""}</section>`;
     const nom = S.nom.trim();
     // si Carme ja ha saludat a la introducció, aquí no es repeteix la salutació
     const cap = S.salutada ? `<h2 id="entra-h" tabindex="-1">La nit d'avui</h2>
@@ -2664,6 +2672,7 @@ return { AMB_PREGUNTES, BUTLLETI_S, CITA_SENSE_NOM, CLASSES, COMPARTIR, FIGURAT,
     if (S.glos) S.glos = null;
     if (b.id === "entra-1") { if (introPot() && !S.introVista) { demanaIntro(); return; } S.entra = 1; pinta(); enfoca("#entra-h"); window.scrollTo(0, 0); return; }
     if (b.id === "entra-salta") { INTRO().salta(); return; }
+    if (b.id === "intro-igualment") { INTRO().igualment(); pinta(); enfoca(S.nom.trim() ? "#entra-1" : "#nom"); return; }
     if (b.id === "entra-intro") { demanaIntro(); return; }
     if (b.id === "entra-2") { S.entra = 2; pinta(); enfoca(".intro") || $("#cap").focus(); window.scrollTo(0, 0); return; }
     if (b.id === "glos-tot") { S.glosTot = !S.glosTot; pinta(); enfoca("#glos-tot"); return; }
