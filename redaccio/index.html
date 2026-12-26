@@ -443,9 +443,20 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   "use strict";
   const T = window.THREE, Q = new URLSearchParams(location.search), INTEGRAT = !!window.INTRO_INTEGRAT;
   const avisa = (nom, detail) => window.dispatchEvent(new CustomEvent(nom, { detail }));
-  const cedeix = () => new Promise((r) => setTimeout(r, 0));
+  // Entre tros i tros, la pàgina respon. Dins del recurs, el tros següent no comença fins que fa 1,5 s que no s'escriu:
+  // muntar un tros mentre l'alumne escriu el nom fa que el text tardi a sortir. Si ja ha entrat, no s'espera.
+  const PAUSA_TECLAT = 1500;
+  let darreraTecla = -Infinity;
+  if (INTEGRAT) for (const ev of ["keydown", "input"]) addEventListener(ev, () => { darreraTecla = performance.now(); }, true);
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const cedeix = async () => {
+    await espera(0);
+    if (!INTEGRAT) return;
+    for (let falta; !API.demanada && (falta = PAUSA_TECLAT - (performance.now() - darreraTecla)) > 0;) await espera(falta);
+    API.trossos.push(Math.round(performance.now()));   // per a les proves: quan comença cada tros
+  };
   // la mateixa API des del primer moment: el recurs pot demanar la introducció abans que l'escena sigui a punt
-  const API = window.INTRO3D = INTEGRAT ? { disponible: null, demanada: null } : {};
+  const API = window.INTRO3D = INTEGRAT ? { disponible: null, demanada: null, trossos: [] } : {};
   if (INTEGRAT) {
     API.comenca = (o) => { API.demanada = o || {}; };
     API.salta = () => { if (API.demanada) { API.demanada = null; avisa("intro-acabada"); } };
@@ -1509,6 +1520,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     botoEntra.disabled = false; botoEntra.textContent = "Entra a la redacció"; if (!acabada) botoEntra.focus();   // el so necessita aquest gest
   };
   if (post) R.setRenderTarget(rtE);
+  await cedeix();   // compilar és el tros més llarg: tampoc no comença mentre s'escriu
   const compila = R.compileAsync ? R.compileAsync(E, cam) : Promise.resolve();
   if (INTEGRAT) compila.then(() => avisa("intro-progres", { p: 0.7 }), () => {});
   await compila.then(() => { marca("compilat"); return escalfa(); }, escalfa);
